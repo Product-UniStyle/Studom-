@@ -35,7 +35,7 @@ export default function AdminLoginPage() {
         onSubmit={handleSubmit}
         className="w-full max-w-sm space-y-6 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm"
       >
-        <h1 className="text-center text-2xl font-semibold text-black">Admin Login</h1>
+        <h1 className="text-center text-2xl font-semibold uppercase text-black">Admin Login</h1>
 
         <TextField
           label="Email"

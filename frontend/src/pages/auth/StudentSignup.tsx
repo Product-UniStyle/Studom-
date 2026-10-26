@@ -66,7 +66,7 @@ export default function StudentSignup() {
   return (
     <PageShell hideFooter>
       <div className="mx-auto max-w-2xl px-6 py-16 md:px-10">
-        <h1 className="font-script whitespace-nowrap text-center text-lg text-brand-blue sm:text-xl md:text-2xl">
+        <h1 className="font-script whitespace-nowrap text-center text-lg uppercase text-brand-blue sm:text-xl md:text-2xl">
           Create Your Studom Account
         </h1>
 
@@ -109,26 +109,23 @@ export default function StudentSignup() {
             onChange={(e) => setCurrentStage(e.target.value as CurrentStage)}
             options={CURRENT_STAGES}
           />
-          <div>
-            <label className="mb-1.5 block text-sm font-medium text-gray-900">
-              Mobile Number <span className="text-red-500">*</span>
-            </label>
-            <div className="flex gap-2">
-              <SelectField
-                className="w-24 shrink-0"
-                placeholder="Code"
-                options={DIAL_CODE_OPTIONS}
-                defaultValue={mobileCountryCode}
-                onChange={(e) => setMobileCountryCode(e.target.value)}
-              />
-              <TextField
-                className="flex-1"
-                type="tel"
-                value={mobile}
-                onChange={(e) => setMobile(e.target.value)}
-                placeholder="Enter your mobile number"
-              />
-            </div>
+          <div className="flex gap-2">
+            <SelectField
+              className="w-24 shrink-0"
+              label="Code"
+              options={DIAL_CODE_OPTIONS}
+              defaultValue={mobileCountryCode}
+              onChange={(e) => setMobileCountryCode(e.target.value)}
+            />
+            <div className="mt-5 w-px shrink-0 self-stretch bg-gray-300" aria-hidden="true" />
+            <TextField
+              className="flex-1"
+              label="Mobile Number"
+              type="tel"
+              value={mobile}
+              onChange={(e) => setMobile(e.target.value)}
+              placeholder="Enter your mobile number"
+            />
           </div>
           <SelectField
             label="Country of Residence"

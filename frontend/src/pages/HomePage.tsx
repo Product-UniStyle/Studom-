@@ -113,7 +113,7 @@ export default function HomePage() {
 
       {/* Happy Students */}
       <section className="mx-auto max-w-[1440px] px-[6.5rem] pb-20">
-        <h2 className="mb-8 font-forum text-3xl font-medium text-gray-800">
+        <h2 className="mb-8 font-forum text-3xl font-medium uppercase text-gray-800">
           Happy Students!
         </h2>
         <div className="grid grid-cols-1 gap-8 font-poppins sm:grid-cols-2 lg:grid-cols-3">

@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { getPublicUniversity } from '../lib/publicApi'
 import { getStudentMe } from '../lib/studentApi'
 
@@ -20,7 +20,18 @@ export interface SelectedUniversity {
   logo?: string
 }
 
+interface UniversitySearchState {
+  query: string
+  country: string
+  location: string
+  field: string
+  applied: boolean
+  page: number
+}
+
 interface ApplyFlowState {
+  universitySearch: UniversitySearchState
+  setUniversitySearch: Dispatch<SetStateAction<UniversitySearchState>>
   selectedUniversities: SelectedUniversity[]
   toggleUniversity: (university: SelectedUniversity) => void
   essays: EssayQuestion[]
@@ -34,6 +45,14 @@ interface ApplyFlowState {
 const ApplyFlowContext = createContext<ApplyFlowState | null>(null)
 
 export function ApplyFlowProvider({ children }: { children: ReactNode }) {
+  const [universitySearch, setUniversitySearch] = useState<UniversitySearchState>({
+    query: '',
+    country: 'United Arab Emirates',
+    location: 'All Locations',
+    field: 'All Fields',
+    applied: false,
+    page: 1,
+  })
   const [selectedUniversities, setSelectedUniversities] = useState<SelectedUniversity[]>([])
   const [essays, setEssays] = useState<EssayQuestion[]>([])
   const [essaysLoading, setEssaysLoading] = useState(false)
@@ -111,6 +130,8 @@ export function ApplyFlowProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo(
     () => ({
+      universitySearch,
+      setUniversitySearch,
       selectedUniversities,
       toggleUniversity,
       essays,
@@ -120,7 +141,7 @@ export function ApplyFlowProvider({ children }: { children: ReactNode }) {
       profileCompleted,
       firstIncompleteStep,
     }),
-    [selectedUniversities, essays, essaysLoading, profileCompletion, profileCompleted, firstIncompleteStep]
+    [universitySearch, selectedUniversities, essays, essaysLoading, profileCompletion, profileCompleted, firstIncompleteStep]
   )
 
   return (

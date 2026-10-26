@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Search } from 'lucide-react'
 import { listUniversities } from '../../lib/adminApi'
 import type { UniversityListItem } from '../../lib/adminApi'
+import TextField from '../../components/form/TextField'
 
 interface UniversityPickerProps {
   name: string
@@ -48,15 +49,12 @@ export default function UniversityPicker({ name, label = 'Host University', defa
 
   return (
     <div ref={containerRef} className="relative">
-      {label && (
-        <label className="mb-1.5 block text-sm font-medium text-gray-900">
-          {label} {required && <span className="text-red-500">*</span>}
-        </label>
-      )}
       <input type="hidden" name={name} value={selectedId} required={required} />
       <div className="relative">
-        <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-        <input
+        <TextField
+          label={label}
+          required={required}
+          icon={<Search className="h-4 w-4" />}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -65,18 +63,17 @@ export default function UniversityPicker({ name, label = 'Host University', defa
           }}
           onFocus={() => setOpen(true)}
           placeholder="Search for a university..."
-          className="w-full rounded-lg border border-gray-200 py-3 pl-9 pr-4 text-sm text-gray-800 focus:border-brand-blue focus:outline-none"
         />
       </div>
 
       {open && results.length > 0 && (
-        <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg">
+        <div className="absolute top-full z-30 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg">
           {results.map((u) => (
             <button
               key={u._id}
               type="button"
               onClick={() => select(u)}
-              className="block w-full px-4 py-2.5 text-left text-sm hover:bg-gray-50"
+              className="block w-full rounded-lg px-3 py-2 text-left text-sm hover:bg-blue-50 hover:text-brand-blue"
             >
               <span className="font-medium text-gray-900">{u.name}</span>
               <span className="ml-2 text-xs text-gray-400">{u.city}</span>

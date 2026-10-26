@@ -28,24 +28,21 @@ export default function PersonalInfoStep({ data, update }: Props) {
           hint="Contact support to change your login email."
           onChange={(e) => update({ email: e.target.value })}
         />
-        <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-900">
-            Mobile Number <span className="text-red-500">*</span>
-          </label>
-          <div className="flex gap-2">
-            <SelectField
-              className="w-24 shrink-0"
-              placeholder="Code"
-              options={DIAL_CODE_OPTIONS}
-              defaultValue={p.mobileCountryCode}
-              onChange={(e) => update({ mobileCountryCode: e.target.value })}
-            />
-            <TextField
-              className="flex-1"
-              value={p.mobile}
-              onChange={(e) => update({ mobile: e.target.value })}
-            />
-          </div>
+        <div className="flex gap-2">
+          <SelectField
+            className="w-24 shrink-0"
+            label="Code"
+            options={DIAL_CODE_OPTIONS}
+            defaultValue={p.mobileCountryCode}
+            onChange={(e) => update({ mobileCountryCode: e.target.value })}
+          />
+          <div className="mt-5 w-px shrink-0 self-stretch bg-gray-300" aria-hidden="true" />
+          <TextField
+            className="flex-1"
+            label="Mobile Number"
+            value={p.mobile}
+            onChange={(e) => update({ mobile: e.target.value })}
+          />
         </div>
         <SelectField
           label="Country of Residence"

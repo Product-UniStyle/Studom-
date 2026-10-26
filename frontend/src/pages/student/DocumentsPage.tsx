@@ -348,7 +348,7 @@ export default function DocumentsPage() {
       )}
 
       {folderModal && (
-        <Modal title={folderModal === 'create' ? 'Add Folder' : 'Rename Folder'} onClose={closeFolderModal}>
+        <Modal centerTitle title={folderModal === 'create' ? 'Add Folder' : 'Rename Folder'} onClose={closeFolderModal}>
           <form onSubmit={handleFolderModalSubmit} className="space-y-4">
             <TextField
               label="Folder Name"

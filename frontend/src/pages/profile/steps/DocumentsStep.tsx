@@ -47,13 +47,13 @@ export default function DocumentsStep({ data, update }: Props) {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-black">Documents</h2>
+      <h2 className="text-center text-xl font-semibold uppercase text-black">DOCUMENTS</h2>
       <p className="mt-1 text-sm text-gray-500">
         Upload the required documents. You can add more later.
       </p>
 
       <div className="mt-8">
-        <div className="mb-4 text-sm font-semibold text-black">
+        <div className="mb-4 text-sm font-semibold uppercase text-black">
           Required Documents
         </div>
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">

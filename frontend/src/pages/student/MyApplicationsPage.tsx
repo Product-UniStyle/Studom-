@@ -191,7 +191,7 @@ export default function MyApplicationsPage() {
       )}
 
       {selectedId && (
-        <Modal title="Application Detail" onClose={closeDetail}>
+        <Modal uppercaseTitle title="Application Detail" onClose={closeDetail}>
           {detailLoading || !detail ? (
             <p className="py-10 text-center text-gray-400">{detailError || 'Loading...'}</p>
           ) : (
@@ -231,7 +231,7 @@ export default function MyApplicationsPage() {
               </div>
 
               <div>
-                <div className="mb-2 text-sm font-semibold text-black">
+                <div className="mb-2 text-sm font-semibold text-black uppercase">
                   Essay Responses {essays.length > 0 && `(${essays.length})`}
                 </div>
                 {essays.length === 0 ? (
@@ -249,7 +249,7 @@ export default function MyApplicationsPage() {
               </div>
 
               <div>
-                <div className="mb-2 text-sm font-semibold text-black">
+                <div className="mb-2 text-sm font-semibold text-black uppercase">
                   Documents {documents.length > 0 && `(${documents.length})`}
                 </div>
                 {documents.length === 0 ? (

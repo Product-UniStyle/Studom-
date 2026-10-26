@@ -14,7 +14,7 @@ export default function EssayQuestionsPage() {
       <div className="mx-auto max-w-4xl px-[6.5rem] py-10">
         <div className="flex items-start justify-between">
           <div>
-            <h1 className="font-script text-3xl text-brand-blue">
+            <h1 className="font-script text-center text-3xl uppercase text-brand-blue">
               Additional Essay Questions
             </h1>
             <p className="mt-2 text-sm text-gray-500">
@@ -56,7 +56,7 @@ export default function EssayQuestionsPage() {
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-3 flex items-center justify-between">
-            <div className="font-semibold text-black">Student Profile</div>
+            <div className="font-semibold uppercase text-black">Student Profile</div>
             <span
               className={`text-sm font-semibold ${profileCompleted ? 'text-green-600' : 'text-red-500'}`}
             >

@@ -96,7 +96,7 @@ export default function AdminUsersTab() {
   return (
     <div>
       <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-black">Staff Users</h2>
+        <h2 className="text-lg font-semibold text-black">STAFF USERS</h2>
         <button
           onClick={() => setFormOpen(true)}
           className="flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-blue/90"
@@ -167,7 +167,7 @@ export default function AdminUsersTab() {
       </div>
 
       {formOpen && (
-        <Modal title="Add Staff User" onClose={closeForm}>
+        <Modal centerTitle title="Add Staff User" onClose={closeForm}>
           {createdEmail ? (
             <div className="space-y-4 text-center">
               <p className="text-sm text-gray-700">
@@ -214,7 +214,7 @@ export default function AdminUsersTab() {
       )}
 
       {deleting && (
-        <Modal title={`Delete ${deleting.email}?`} onClose={() => setDeleting(null)}>
+        <Modal uppercaseTitle title={`Delete ${deleting.email}?`} onClose={() => setDeleting(null)}>
           <p className="text-sm text-gray-600">This cannot be undone.</p>
           <div className="mt-6 flex justify-end gap-3">
             <button

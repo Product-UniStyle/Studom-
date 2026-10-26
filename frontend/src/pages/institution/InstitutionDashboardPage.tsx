@@ -83,7 +83,7 @@ export default function InstitutionDashboardPage() {
       contentClassName="font-poppins"
     >
       <p className="text-sm text-gray-500">Welcome back,</p>
-      <h1 className="text-2xl font-bold text-brand-blue">
+      <h1 className="text-2xl font-bold text-brand-blue uppercase">
         {account.universityName}
       </h1>
       <p className="mt-1 text-sm text-gray-500">
@@ -100,7 +100,7 @@ export default function InstitutionDashboardPage() {
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-black">Recent Applications</h2>
+            <h2 className="font-semibold text-black uppercase">Recent Applications</h2>
             <Link to="/institution/applications" className="text-sm font-medium text-brand-blue">
               View all applications →
             </Link>
@@ -131,7 +131,7 @@ export default function InstitutionDashboardPage() {
 
         <div className="rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="font-semibold text-black">Contributor Requests</h2>
+            <h2 className="font-semibold text-black uppercase">Contributor Requests</h2>
             <Link to="/institution/contributors" className="text-sm font-medium text-brand-blue">
               View all requests →
             </Link>
@@ -163,7 +163,7 @@ export default function InstitutionDashboardPage() {
 
       <div className="mt-6 rounded-2xl border border-gray-200 p-6">
         <div className="mb-4 flex items-center justify-between">
-          <h2 className="font-semibold text-black">Manage University Page</h2>
+          <h2 className="font-semibold text-black uppercase">Manage University Page</h2>
           <Link to="/institution/university-page" className="text-sm font-medium text-brand-blue">
             Preview Public Page ↗
           </Link>

@@ -113,7 +113,7 @@ export default function SettingsPage() {
       <SettingsSection title="Account Settings" rows={ACCOUNT_ROWS} uppercaseTitle />
       <SettingsSection title="Preferences" rows={PREFERENCE_ROWS} uppercaseTitle />
       <SettingsSection title="Security" rows={SECURITY_ROWS} uppercaseTitle />
-      <SettingsSection title="Support & Legal" rows={SUPPORT_ROWS} />
+      <SettingsSection title="Support & Legal" rows={SUPPORT_ROWS} uppercaseTitle/>
 
       <button
         onClick={handleLogout}
@@ -126,7 +126,7 @@ export default function SettingsPage() {
       <p className="mt-2 text-sm text-gray-400">Sign out from your account.</p>
 
       {openModal === 'personal' && (
-        <Modal title="Personal Information" onClose={() => setOpenModal(null)}>
+        <Modal centerTitle title="Personal Information" onClose={() => setOpenModal(null)}>
           <EditPersonalInfoForm
             student={student}
             onCancel={() => setOpenModal(null)}
@@ -140,7 +140,7 @@ export default function SettingsPage() {
       )}
 
       {openModal === 'email' && (
-        <Modal title="Email Address" onClose={() => setOpenModal(null)}>
+        <Modal centerTitle title="Email Address" onClose={() => setOpenModal(null)}>
           <EditEmailForm
             currentEmail={student.email}
             onCancel={() => setOpenModal(null)}
@@ -154,7 +154,7 @@ export default function SettingsPage() {
       )}
 
       {openModal === 'phone' && (
-        <Modal title="Phone Number" onClose={() => setOpenModal(null)}>
+        <Modal centerTitle title="Phone Number" onClose={() => setOpenModal(null)}>
           <EditPhoneForm
             currentMobile={student.profile?.personal?.mobile || ''}
             onCancel={() => setOpenModal(null)}

@@ -68,11 +68,11 @@ export default function EditActivitiesForm({ student, onCancel, onSaved }: Props
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
         <div className="space-y-5">
-          <div className="text-sm font-semibold text-black">Activities</div>
+          <div className="text-sm font-semibold uppercase text-black">Activities</div>
           {activities.map((a, i) => (
             <div key={a.key} className="rounded-lg border border-gray-100 p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium text-gray-500">Activity {i + 1}</span>
+                <span className="text-xs font-medium uppercase text-gray-500">Activity {i + 1}</span>
                 <button
                   type="button"
                   onClick={() => removeActivity(a.key)}
@@ -118,11 +118,11 @@ export default function EditActivitiesForm({ student, onCancel, onSaved }: Props
         </div>
 
         <div className="space-y-5">
-          <div className="text-sm font-semibold text-black">Achievements</div>
+          <div className="text-sm font-semibold uppercase text-black">Achievements</div>
           {achievements.map((a, i) => (
             <div key={a.key} className="rounded-lg border border-gray-100 p-3">
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-xs font-medium text-gray-500">Achievement {i + 1}</span>
+                <span className="text-xs font-medium uppercase text-gray-500">Achievement {i + 1}</span>
                 <button
                   type="button"
                   onClick={() => removeAchievement(a.key)}

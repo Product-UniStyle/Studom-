@@ -68,7 +68,7 @@ export default function AdminUniversityTable({ refreshKey }: { refreshKey: numbe
   return (
     <div className="mt-8 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
       <div className="flex items-center justify-between gap-4">
-        <h2 className="text-lg font-semibold text-black">Uploaded Universities ({total})</h2>
+        <h2 className="text-lg font-semibold text-black">UPLOADED UNIVERSITIES ({total})</h2>
         <div className="relative w-72">
           <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
           <input
@@ -174,7 +174,7 @@ export default function AdminUniversityTable({ refreshKey }: { refreshKey: numbe
       )}
 
       {editing && (
-        <Modal title={`Edit: ${editing.name}`} onClose={() => setEditing(null)}>
+        <Modal centerTitle title={`Edit: ${editing.name}`} onClose={() => setEditing(null)}>
           <AdminUniversityForm
             university={editing}
             onCancel={() => setEditing(null)}
@@ -187,7 +187,7 @@ export default function AdminUniversityTable({ refreshKey }: { refreshKey: numbe
       )}
 
       {deleting && (
-        <Modal title={`Delete "${deleting.name}"?`} onClose={() => setDeleting(null)}>
+        <Modal uppercaseTitle title={`Delete "${deleting.name}"?`} onClose={() => setDeleting(null)}>
           <p className="text-sm text-gray-600">
             This permanently deletes the university record (and any admin-uploaded logo/image/gallery references to
             it). This cannot be undone.

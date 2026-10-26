@@ -74,7 +74,7 @@ export default function InstitutionContributorsPage() {
       userName={account.universityName}
       userRole="Institution"
     >
-      <h1 className="text-2xl font-bold text-black">Contributors</h1>
+      <h1 className="text-2xl font-bold text-black uppercase">Contributors</h1>
       <p className="mt-1 text-sm text-gray-500">
         Review and manage contributor requests for your university page.
       </p>
@@ -88,7 +88,7 @@ export default function InstitutionContributorsPage() {
 
       <div className="mt-8 rounded-2xl border border-gray-200 p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <h2 className="font-semibold text-black">Contributor Requests</h2>
+          <h2 className="font-semibold text-black uppercase">Contributor Requests</h2>
           <div className="flex gap-3">
             <div className="relative w-full sm:w-64">
               <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
@@ -152,7 +152,7 @@ export default function InstitutionContributorsPage() {
       </div>
 
       {selected && (
-        <Modal title="Contributor Request" onClose={() => setSelected(null)}>
+        <Modal uppercaseTitle title="Contributor Request" onClose={() => setSelected(null)}>
           <div className="space-y-4">
             <div className="flex items-center justify-between">
               <div>

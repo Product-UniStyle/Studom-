@@ -54,7 +54,7 @@ export default function GalleryUploadField({ name, defaultValue, universityName 
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-gray-900">Gallery</label>
+      <label className="mb-1.5 block text-sm font-medium text-gray-400">Gallery</label>
       <input type="hidden" name={name} value={urls.join(',')} readOnly />
 
       <div

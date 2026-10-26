@@ -50,7 +50,7 @@ export default function AdminUploadPage() {
       <header className="border-b border-gray-200 bg-white px-8 py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-6">
-            <h1 className="text-lg font-semibold text-black">Studom Admin</h1>
+            <h1 className="text-lg font-semibold text-black">STUDOM ADMIN</h1>
             <nav className="flex gap-1">
               {tabs.map((t) => (
                 <button
@@ -78,7 +78,7 @@ export default function AdminUploadPage() {
         {tab === 'university' && (
           <>
             <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-              <h2 className="text-lg font-semibold text-black">University Data Upload</h2>
+              <h2 className="text-lg font-semibold text-black">UNIVERSITY DATA UPLOAD</h2>
               <div className="flex gap-3">
                 <button
                   onClick={() => setActiveImport('main')}

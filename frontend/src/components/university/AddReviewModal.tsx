@@ -65,7 +65,7 @@ export default function AddReviewModal({ universityId, universityName, onClose }
 
   if (submitted) {
     return (
-      <Modal title="Review Submitted" onClose={onClose}>
+      <Modal uppercaseTitle title="Review Submitted" onClose={onClose}>
         <div className="space-y-4 text-center">
           <p className="text-sm text-gray-700">
             Thanks for sharing your experience at {universityName}. We will review your review, and
@@ -83,7 +83,7 @@ export default function AddReviewModal({ universityId, universityName, onClose }
   }
 
   return (
-    <Modal title="Add Your Review" onClose={onClose}>
+    <Modal centerTitle title="Add Your Review" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="grid grid-cols-2 gap-4">
           <TextField
@@ -114,7 +114,7 @@ export default function AddReviewModal({ universityId, universityName, onClose }
         </p>
 
         <div>
-          <label className="mb-1.5 block text-sm font-medium text-gray-900">Rating</label>
+          <label className="mb-1.5 block text-sm font-medium text-gray-400">Rating</label>
           <div className="flex items-center gap-1" onMouseLeave={() => setHoverRating(0)}>
             {[1, 2, 3, 4, 5].map((n) => (
               <button

@@ -53,7 +53,7 @@ export default function ImageUploadField({ label, name, defaultValue, onUpload, 
 
   return (
     <div>
-      <label className="mb-1.5 block text-sm font-medium text-gray-900">{label}</label>
+      <label className="mb-1.5 block text-sm font-medium text-gray-400">{label}</label>
       <input type="hidden" name={name} value={value} readOnly />
 
       <div className="relative h-28 w-28">

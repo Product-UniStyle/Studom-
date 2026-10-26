@@ -56,8 +56,8 @@ export default function ActivitiesStep({ data, update }: Props) {
 
   return (
     <div>
-      <h2 className="text-xl font-semibold text-black">
-        Activities &amp; Achievements
+      <h2 className="text-center text-xl font-semibold uppercase text-black">
+        ACTIVITIES &amp; ACHIEVEMENTS
       </h2>
       <p className="mt-1 text-sm text-gray-500">
         Add your key activities and achievements. You can always add more
@@ -70,7 +70,7 @@ export default function ActivitiesStep({ data, update }: Props) {
           {data.activities.map((a, i) => (
             <div key={a.id}>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-black">
+                <span className="text-sm font-semibold uppercase text-black">
                   {i + 1}. Activity
                 </span>
                 {data.activities.length > 1 && (
@@ -124,8 +124,8 @@ export default function ActivitiesStep({ data, update }: Props) {
           {data.achievements.map((a, i) => (
             <div key={a.id}>
               <div className="mb-2 flex items-center justify-between">
-                <span className="text-sm font-semibold text-black">
-                  {i + 1}. Achievement
+                <span className="text-sm font-semibold uppercase text-black">
+                  {data.activities.length + i + 1}. Achievement
                 </span>
                 {data.achievements.length > 1 && (
                   <button

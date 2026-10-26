@@ -71,7 +71,7 @@ export default function ChangePasswordPage() {
       </div>
 
       {modalOpen && (
-        <Modal title="Change Password" onClose={() => setModalOpen(false)}>
+        <Modal centerTitle title="Change Password" onClose={() => setModalOpen(false)}>
           <ChangePasswordForm
             onCancel={() => setModalOpen(false)}
             onSaved={() => {

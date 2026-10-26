@@ -29,7 +29,7 @@ export default function InstitutionLogin() {
   return (
     <PageShell hideFooter>
       <div className="mx-auto max-w-2xl px-6 py-16 md:px-10">
-        <h1 className="font-script whitespace-nowrap text-center text-lg text-brand-blue sm:text-xl md:text-2xl">
+        <h1 className="font-script whitespace-nowrap text-center text-lg uppercase text-brand-blue sm:text-xl md:text-2xl">
           Login to Your Institution Account
         </h1>
 

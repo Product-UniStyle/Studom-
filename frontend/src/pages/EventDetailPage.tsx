@@ -251,7 +251,7 @@ function InfoItem({ icon, label, value }: { icon: React.ReactNode; label: string
 function Card({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="rounded-xl border border-gray-200 p-5">
-      <h2 className="mb-3 font-semibold text-black">{title}</h2>
+      <h2 className="mb-3 font-semibold uppercase text-black">{title}</h2>
       {children}
     </div>
   )

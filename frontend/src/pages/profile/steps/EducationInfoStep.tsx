@@ -13,7 +13,7 @@ export default function EducationInfoStep({ data, update }: Props) {
   const e = data.education
   return (
     <div>
-      <h2 className="text-xl font-semibold text-black">Education Info</h2>
+      <h2 className="text-center text-xl font-semibold uppercase text-black">EDUCATION INFO</h2>
       <p className="mt-1 text-sm text-gray-500">
         Please provide your academic details.
       </p>

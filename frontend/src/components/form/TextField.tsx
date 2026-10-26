@@ -30,6 +30,7 @@ export default function TextField({
   const inputId = id ?? autoId
   const isPassword = type === 'password'
   const inputType = isPassword ? (show ? 'text' : 'password') : type
+  const hasDatePicker = ['date', 'datetime-local', 'time', 'month', 'week'].includes(type)
 
   return (
     <div className={className}>
@@ -55,7 +56,8 @@ export default function TextField({
           <label
             htmlFor={inputId}
             className={cn(
-              'pointer-events-none absolute -top-5 text-sm font-medium text-gray-900 duration-150 peer-placeholder-shown:top-2.5 peer-focus:-top-5 peer-focus:text-brand-blue',
+              'pointer-events-none absolute -top-5 text-sm font-medium text-gray-400 duration-150 peer-focus:-top-5 peer-focus:text-brand-blue',
+              !hasDatePicker && 'peer-placeholder-shown:top-2.5',
               icon ? 'left-8' : 'left-0',
               labelClassName
             )}

@@ -73,7 +73,7 @@ export default function AdminEventsTab() {
   return (
     <div>
       <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-black">Events ({total})</h2>
+        <h2 className="text-lg font-semibold text-black">EVENTS ({total})</h2>
         <button
           onClick={openCreate}
           className="flex items-center gap-1.5 rounded-lg bg-brand-blue px-3.5 py-2 text-xs font-semibold text-white hover:bg-brand-blue/90"
@@ -189,7 +189,7 @@ export default function AdminEventsTab() {
       </div>
 
       {formOpen && (
-        <Modal title={editing ? `Edit: ${editing.title}` : 'Add Event'} onClose={() => setFormOpen(false)}>
+        <Modal centerTitle title={editing ? `Edit: ${editing.title}` : 'Add Event'} onClose={() => setFormOpen(false)}>
           <AdminEventForm
             event={editing}
             onCancel={() => setFormOpen(false)}
@@ -202,7 +202,7 @@ export default function AdminEventsTab() {
       )}
 
       {deleting && (
-        <Modal title={`Delete "${deleting.title}"?`} onClose={() => setDeleting(null)}>
+        <Modal uppercaseTitle title={`Delete "${deleting.title}"?`} onClose={() => setDeleting(null)}>
           <p className="text-sm text-gray-600">This cannot be undone.</p>
           <div className="mt-6 flex justify-end gap-3">
             <button

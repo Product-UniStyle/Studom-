@@ -50,7 +50,7 @@ export default function AdminReviewsTab() {
   return (
     <div>
       <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
-        <h2 className="text-lg font-semibold text-black">Student Reviews</h2>
+        <h2 className="text-lg font-semibold text-black">STUDENT REVIEWS</h2>
         <nav className="flex gap-1">
           {TABS.map((t) => (
             <button

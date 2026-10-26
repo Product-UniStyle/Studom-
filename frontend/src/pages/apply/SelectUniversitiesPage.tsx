@@ -13,13 +13,10 @@ const ALL_LOCATIONS = 'All Locations'
 const ALL_FIELDS = 'All Fields'
 
 export default function SelectUniversitiesPage() {
-  const { selectedUniversities, toggleUniversity } = useApplyFlow()
-  const [query, setQuery] = useState('')
-  const [country, setCountry] = useState('United Arab Emirates')
-  const [location, setLocation] = useState(ALL_LOCATIONS)
-  const [field, setField] = useState(ALL_FIELDS)
-  const [applied, setApplied] = useState(false)
-  const [page, setPage] = useState(1)
+  const { selectedUniversities, toggleUniversity, universitySearch, setUniversitySearch } = useApplyFlow()
+  const { query, country, location, field, applied, page } = universitySearch
+  const updateFilters = (patch: Partial<Pick<typeof universitySearch, 'query' | 'country' | 'location' | 'field'>>) =>
+    setUniversitySearch((previous) => ({ ...previous, ...patch, page: 1 }))
   const [items, setItems] = useState<PublicUniversityListItem[]>([])
   const [total, setTotal] = useState(0)
   const [loading, setLoading] = useState(false)
@@ -45,10 +42,6 @@ export default function SelectUniversitiesPage() {
       .then((res) => setCities(res.cities))
       .catch(() => {})
   }, [country])
-
-  useEffect(() => {
-    setPage(1)
-  }, [query, country, location, field])
 
   useEffect(() => {
     if (!applied) return
@@ -97,25 +90,25 @@ export default function SelectUniversitiesPage() {
             value={country}
             placeholder="Select country"
             options={country && !countries.includes(country) ? [country, ...countries] : countries}
-            onChange={setCountry}
+            onChange={(value) => updateFilters({ country: value })}
           />
           <FilterDropdown
             label="Location"
             value={location}
             placeholder={ALL_LOCATIONS}
             options={[ALL_LOCATIONS, ...cities]}
-            onChange={setLocation}
+            onChange={(value) => updateFilters({ location: value })}
           />
           <FilterDropdown
             label="Field of Study"
             value={field}
             placeholder={ALL_FIELDS}
             options={[ALL_FIELDS, ...fields]}
-            onChange={setField}
+            onChange={(value) => updateFilters({ field: value })}
           />
           <div className="flex justify-center pl-0 md:pl-6">
             <button
-              onClick={() => setApplied(true)}
+              onClick={() => setUniversitySearch((previous) => ({ ...previous, applied: true }))}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600"
             >
               <Search className="h-5 w-5" />
@@ -138,7 +131,7 @@ export default function SelectUniversitiesPage() {
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => updateFilters({ query: e.target.value })}
               placeholder="Search universities..."
               className="w-full rounded-full border border-gray-200 py-2.5 pl-9 pr-4 text-sm focus:border-brand-blue focus:outline-none"
             />
@@ -209,7 +202,13 @@ export default function SelectUniversitiesPage() {
           </div>
         )}
 
-        {applied && totalPages > 1 && <Pagination page={page} totalPages={totalPages} onChange={setPage} />}
+        {applied && totalPages > 1 && (
+          <Pagination
+            page={page}
+            totalPages={totalPages}
+            onChange={(nextPage) => setUniversitySearch((previous) => ({ ...previous, page: nextPage }))}
+          />
+        )}
 
         {applied && (
           <div className="mt-8">

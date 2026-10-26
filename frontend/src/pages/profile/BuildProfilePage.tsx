@@ -226,8 +226,8 @@ export default function BuildProfilePage() {
     <DashboardLayout navItems={studentNav} userName={data.personal.fullName || ''} userRole="Student">
       <div className="mx-auto max-w-4xl">
         <div className="text-center">
-          <h1 className="text-3xl font-semibold text-black">
-            Build Your Student Profile
+          <h1 className="text-center text-3xl font-semibold uppercase text-black">
+            BUILD YOUR STUDENT PROFILE
           </h1>
           <p className="mt-2 text-sm text-gray-500">
             Complete your profile once and use it to apply to multiple

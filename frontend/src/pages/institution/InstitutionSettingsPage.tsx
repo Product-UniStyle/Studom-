@@ -63,7 +63,7 @@ export default function InstitutionSettingsPage() {
       userName={account.universityName}
       userRole="Institution"
     >
-      <h1 className="text-2xl font-bold text-black">Settings</h1>
+      <h1 className="text-2xl font-bold text-black uppercase">Settings</h1>
       <p className="mt-1 text-sm text-gray-500">
         Manage your account, preferences and security settings.
       </p>
@@ -119,7 +119,7 @@ export default function InstitutionSettingsPage() {
       </button>
 
       {openModal === 'account' && (
-        <Modal title="Account Details" onClose={() => setOpenModal(null)}>
+        <Modal centerTitle title="Account Details" onClose={() => setOpenModal(null)}>
           <EditAccountDetailsForm
             account={account}
             onCancel={() => setOpenModal(null)}
@@ -133,7 +133,7 @@ export default function InstitutionSettingsPage() {
       )}
 
       {openModal === 'security' && (
-        <Modal title="Login & Security" onClose={() => setOpenModal(null)}>
+        <Modal centerTitle title="Login & Security" onClose={() => setOpenModal(null)}>
           <ChangePasswordForm
             onCancel={() => setOpenModal(null)}
             onSaved={() => {

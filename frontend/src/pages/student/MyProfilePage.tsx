@@ -206,27 +206,27 @@ export default function MyProfilePage() {
       </div>
 
       {editingSection === 'personal' && (
-        <Modal title="Edit Personal Information" onClose={() => setEditingSection(null)}>
+        <Modal centerTitle title="Edit Personal Information" onClose={() => setEditingSection(null)}>
           <EditPersonalInfoForm student={student} onCancel={() => setEditingSection(null)} onSaved={handleSaved} />
         </Modal>
       )}
       {editingSection === 'education' && (
-        <Modal title="Edit Education Information" onClose={() => setEditingSection(null)}>
+        <Modal centerTitle title="Edit Education Information" onClose={() => setEditingSection(null)}>
           <EditEducationInfoForm student={student} onCancel={() => setEditingSection(null)} onSaved={handleSaved} />
         </Modal>
       )}
       {editingSection === 'activities' && (
-        <Modal title="Edit Activities & Achievements" onClose={() => setEditingSection(null)}>
+        <Modal centerTitle title="Edit Activities & Achievements" onClose={() => setEditingSection(null)}>
           <EditActivitiesForm student={student} onCancel={() => setEditingSection(null)} onSaved={handleSaved} />
         </Modal>
       )}
       {editingSection === 'documents' && (
-        <Modal title="Documents" onClose={() => setEditingSection(null)}>
+        <Modal centerTitle title="Documents" onClose={() => setEditingSection(null)}>
           <EditDocumentsModal documents={documents} onCancel={() => setEditingSection(null)} onSaved={handleSaved} />
         </Modal>
       )}
       {editingSection === 'preferences' && (
-        <Modal title="Edit Preferences" onClose={() => setEditingSection(null)}>
+        <Modal centerTitle title="Edit Preferences" onClose={() => setEditingSection(null)}>
           <EditPreferencesForm student={student} onCancel={() => setEditingSection(null)} onSaved={handleSaved} />
         </Modal>
       )}

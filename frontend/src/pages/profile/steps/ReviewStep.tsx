@@ -107,20 +107,14 @@ export default function ReviewStep({ data, goToStep }: Props) {
 
   return (
     <div>
-      <div className="flex items-center justify-between">
+      <div className="text-center">
         <div>
-          <h2 className="text-xl font-semibold text-black">Review &amp; Save</h2>
+          <h2 className="text-center text-xl font-semibold uppercase text-black">REVIEW &amp; SAVE</h2>
           <p className="mt-1 text-sm text-gray-500">
             Please review your information carefully before saving your
             profile.
           </p>
         </div>
-        <button
-          onClick={() => goToStep(1)}
-          className="flex items-center gap-2 rounded-lg border border-gray-200 px-4 py-2 text-sm font-medium text-black hover:bg-gray-50"
-        >
-          <Pencil className="h-4 w-4" /> Edit All Sections
-        </button>
       </div>
 
       <div className="mt-8 space-y-4">
@@ -131,7 +125,7 @@ export default function ReviewStep({ data, goToStep }: Props) {
                 <s.icon className="h-5 w-5" />
               </div>
               <div className="min-w-0 flex-1">
-                <div className="font-semibold text-black">{s.title}</div>
+                <div className="font-semibold uppercase text-black">{s.title}</div>
                 <div className="truncate text-sm text-gray-500">
                   {s.summary}
                 </div>

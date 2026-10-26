@@ -7,6 +7,7 @@ interface ModalProps {
   children: ReactNode
   maxWidthClassName?: string
   centerTitle?: boolean
+  uppercaseTitle?: boolean
 }
 
 export default function Modal({
@@ -15,6 +16,7 @@ export default function Modal({
   children,
   maxWidthClassName = 'max-w-4xl',
   centerTitle = false,
+  uppercaseTitle = false,
 }: ModalProps) {
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4" onClick={onClose}>
@@ -23,12 +25,14 @@ export default function Modal({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`sticky top-0 flex items-center border-b border-gray-100 bg-white px-6 py-4 ${
-            centerTitle ? 'relative justify-center' : 'justify-between'
+          className={`sticky top-0 z-40 flex items-center border-b border-gray-100 bg-white px-6 py-4 ${
+            centerTitle ? 'justify-center' : 'justify-between'
           }`}
         >
-          <h2 className="text-lg font-semibold text-black">{title}</h2>
+          <h2 className={centerTitle ? 'px-8 text-center text-lg font-semibold uppercase text-black' : `text-lg font-semibold text-black${uppercaseTitle ? ' uppercase' : ''}`}>{title}</h2>
           <button
+            type="button"
+            aria-label="Close dialog"
             onClick={onClose}
             className={`text-gray-400 hover:text-black ${centerTitle ? 'absolute right-6 top-1/2 -translate-y-1/2' : ''}`}
           >

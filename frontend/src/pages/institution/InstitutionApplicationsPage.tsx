@@ -132,7 +132,7 @@ export default function InstitutionApplicationsPage() {
       userName={account.universityName}
       userRole="Institution"
     >
-      <h1 className="text-2xl font-bold text-black">Applications</h1>
+      <h1 className="text-2xl font-bold text-black uppercase">Applications</h1>
       <p className="mt-1 text-sm text-gray-500">
         Review and manage applications received by your university.
       </p>
@@ -224,7 +224,7 @@ export default function InstitutionApplicationsPage() {
       )}
 
       {selectedId && (
-        <Modal title="Application Detail" onClose={closeDetail}>
+        <Modal uppercaseTitle title="Application Detail" onClose={closeDetail}>
           {detailLoading || !detail ? (
             <p className="py-10 text-center text-gray-400">{detailError || 'Loading...'}</p>
           ) : (

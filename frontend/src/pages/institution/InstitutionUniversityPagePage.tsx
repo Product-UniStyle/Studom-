@@ -75,7 +75,7 @@ export default function InstitutionUniversityPagePage() {
       userName={account.universityName}
       userRole="Institution"
     >
-      <h1 className="text-2xl font-bold text-black">University Page</h1>
+      <h1 className="text-2xl font-bold text-black uppercase">University Page</h1>
       <p className="mt-1 text-sm text-gray-500">
         Manage the information shown on your public Studom page.
       </p>
@@ -89,7 +89,7 @@ export default function InstitutionUniversityPagePage() {
 
       <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-3">
         <div className="rounded-2xl border border-gray-200 p-6 lg:col-span-2">
-          <h2 className="mb-1 font-semibold text-black">Public Page Sections</h2>
+          <h2 className="mb-1 font-semibold text-black uppercase">Public Page Sections</h2>
           <p className="mb-4 text-sm text-gray-500">
             Manage the content and sections displayed on your public page.
           </p>
@@ -116,7 +116,7 @@ export default function InstitutionUniversityPagePage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 p-6">
-          <h2 className="mb-1 font-semibold text-black">Public Page Preview</h2>
+          <h2 className="mb-1 font-semibold text-black uppercase">Public Page Preview</h2>
           <p className="mb-4 text-sm text-gray-500">
             See how your university appears to students.
           </p>

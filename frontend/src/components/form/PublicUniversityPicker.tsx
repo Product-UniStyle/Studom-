@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Search, Landmark } from 'lucide-react'
 import { listPublicUniversities } from '../../lib/publicApi'
 import type { PublicUniversityListItem } from '../../lib/publicApi'
+import TextField from './TextField'
 
 interface PublicUniversityPickerProps {
   label?: string
@@ -52,12 +53,11 @@ export default function PublicUniversityPicker({
 
   return (
     <div ref={containerRef} className="relative">
-      <label className="mb-1.5 block text-sm font-medium text-gray-900">
-        {label} {required && <span className="text-red-500">*</span>}
-      </label>
       <div className="relative">
-        <Landmark className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
-        <input
+        <TextField
+          label={label}
+          required={required}
+          icon={<Landmark className="h-4 w-4" />}
           value={query}
           onChange={(e) => {
             setQuery(e.target.value)
@@ -66,18 +66,17 @@ export default function PublicUniversityPicker({
           }}
           onFocus={() => setOpen(true)}
           placeholder="Search for your university..."
-          className="w-full rounded-none border-0 border-b-2 border-gray-200 bg-transparent py-3 pl-10 pr-4 text-sm text-gray-800 placeholder:text-gray-400 focus:border-brand-blue focus:outline-none"
         />
       </div>
 
       {open && results.length > 0 && (
-        <div className="absolute z-10 mt-1 w-full rounded-lg border border-gray-200 bg-white shadow-lg">
+        <div className="absolute top-full z-30 mt-2 max-h-60 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white p-1.5 shadow-lg">
           {results.map((u) => (
             <button
               key={u._id}
               type="button"
               onClick={() => select(u)}
-              className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm hover:bg-gray-50"
+              className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-sm hover:bg-blue-50 hover:text-brand-blue"
             >
               <Search className="h-3.5 w-3.5 shrink-0 text-gray-300" />
               <span className="font-medium text-gray-900">{u.name}</span>

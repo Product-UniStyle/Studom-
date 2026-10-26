@@ -74,7 +74,7 @@ export default function AdminImportModal({ title, description, importFn, onClose
   const skippedGroups = groupByReason(skippedRows, (r) => r.reason || 'Unknown reason')
 
   return (
-    <Modal title={title} onClose={onClose}>
+    <Modal centerTitle title={title} onClose={onClose}>
       <p className="text-sm text-gray-500">{description}</p>
 
       <div

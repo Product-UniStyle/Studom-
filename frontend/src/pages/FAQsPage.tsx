@@ -65,13 +65,13 @@ export default function FAQsPage() {
     <PageShell>
       <div className="mx-auto max-w-[900px] px-6 py-16">
         <div className="text-center mb-2">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">FAQs</h1>
+          <h1 className="text-3xl md:text-4xl font-bold uppercase text-gray-900">FAQs</h1>
         </div>
 
         <div className="mt-10 space-y-8">
           {faqs.map((item, idx) => (
             <div key={idx}>
-              <h3 className="text-lg md:text-xl font-bold mb-3 text-gray-900">
+              <h3 className="text-lg md:text-xl font-bold uppercase mb-3 text-gray-900">
                 {idx + 1}. {item.q}
               </h3>
               <p className="text-base leading-relaxed text-gray-700">{item.a}</p>

@@ -217,7 +217,7 @@ export default function PrivacyPolicyPage() {
     <PageShell>
       <div className="mx-auto max-w-[900px] px-6 py-16">
         <div className="text-center mb-2">
-          <h1 className="text-3xl md:text-4xl font-bold text-gray-900">Privacy Policy</h1>
+          <h1 className="text-3xl md:text-4xl font-bold uppercase text-gray-900">Privacy Policy</h1>
           <p className="mt-2 text-sm text-gray-500">Last Updated: 23 September 2026</p>
         </div>
 
@@ -225,7 +225,7 @@ export default function PrivacyPolicyPage() {
           {sections.map((section, idx) => (
             <div key={idx}>
               {section.title && (
-                <h3 className="text-lg md:text-xl font-bold mb-3 text-gray-900">{section.title}</h3>
+                <h3 className="text-lg md:text-xl font-bold uppercase mb-3 text-gray-900">{section.title}</h3>
               )}
               <div className="text-base leading-relaxed text-gray-700">{section.content}</div>
               {idx < sections.length - 1 && <hr className="mt-8 border-gray-200" />}

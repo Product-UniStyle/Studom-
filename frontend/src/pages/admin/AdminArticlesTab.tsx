@@ -76,7 +76,7 @@ export default function AdminArticlesTab() {
   }
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
-  const kindLabel = kind === 'news' ? 'News' : 'Blogs'
+  const kindLabel = kind === 'news' ? 'NEWS' : 'BLOGS'
 
   return (
     <div>
@@ -219,7 +219,7 @@ export default function AdminArticlesTab() {
       </div>
 
       {editing && (
-        <Modal title={`Edit: ${editing.title}`} onClose={() => setEditing(null)}>
+        <Modal centerTitle title={`Edit: ${editing.title}`} onClose={() => setEditing(null)}>
           <AdminArticleForm
             kind={kind}
             article={editing}
@@ -233,7 +233,7 @@ export default function AdminArticlesTab() {
       )}
 
       {deleting && (
-        <Modal title={`Delete "${deleting.title}"?`} onClose={() => setDeleting(null)}>
+        <Modal uppercaseTitle title={`Delete "${deleting.title}"?`} onClose={() => setDeleting(null)}>
           <p className="text-sm text-gray-600">This cannot be undone.</p>
           <div className="mt-6 flex justify-end gap-3">
             <button

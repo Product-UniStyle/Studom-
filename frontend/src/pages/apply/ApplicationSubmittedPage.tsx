@@ -143,7 +143,7 @@ export default function ApplicationSubmittedPage() {
         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-green-50">
           <CheckCircle2 className="h-9 w-9 text-green-500" />
         </div>
-        <h1 className="mt-6 text-2xl font-bold text-black sm:text-3xl">
+        <h1 className="mt-6 text-2xl font-bold uppercase text-black sm:text-3xl">
           Your application has been submitted!
         </h1>
         <p className="mx-auto mt-3 max-w-xl text-sm text-gray-500">
@@ -166,8 +166,8 @@ export default function ApplicationSubmittedPage() {
 
         <div className="mt-12 grid grid-cols-1 gap-6 text-left lg:grid-cols-3">
           <div className="rounded-2xl border border-gray-200 p-6">
-            <div className="mb-4 font-semibold text-black">
-              What happens next?
+            <div className="mb-4 font-semibold uppercase text-black">
+              WHAT HAPPENS NEXT?
             </div>
             <div className="space-y-5">
               {NEXT_STEPS.map((s) => (
@@ -189,7 +189,7 @@ export default function ApplicationSubmittedPage() {
           </div>
 
           <div className="rounded-2xl border border-gray-200 p-6">
-            <div className="mb-4 font-semibold text-black">
+            <div className="mb-4 font-semibold uppercase text-black">
               Submission Summary
             </div>
             {latestSubmission && (
@@ -215,7 +215,7 @@ export default function ApplicationSubmittedPage() {
           </div>
 
           <div className="rounded-2xl border border-gray-200 p-6">
-            <div className="mb-4 font-semibold text-black">
+            <div className="mb-4 font-semibold uppercase text-black">
               Universities Applied To
             </div>
             {submittedApplications.length === 0 ? (
@@ -266,7 +266,7 @@ export default function ApplicationSubmittedPage() {
               <Heart className="h-5 w-5" />
             </div>
             <div>
-              <div className="font-semibold text-black">
+              <div className="font-semibold text-black uppercase">
                 Join the Studom Community
               </div>
               <div className="text-sm text-gray-500">
@@ -282,7 +282,7 @@ export default function ApplicationSubmittedPage() {
       </div>
 
       {showSummaryModal && (
-        <Modal title="My Applications" onClose={() => setShowSummaryModal(false)}>
+        <Modal uppercaseTitle title="My Applications" onClose={() => setShowSummaryModal(false)}>
           <div className="mb-6 grid grid-cols-2 gap-4 text-left sm:grid-cols-4">
             <StatBlock value={String(applications.length)} label="Total Applications" />
             <StatBlock
@@ -370,7 +370,7 @@ export default function ApplicationSubmittedPage() {
       )}
 
       {selectedId && (
-        <Modal title="Application Detail" onClose={closeDetail}>
+        <Modal uppercaseTitle title="Application Detail" onClose={closeDetail}>
           {detailLoading || !detail ? (
             <p className="py-10 text-center text-gray-400">{detailError || 'Loading...'}</p>
           ) : (

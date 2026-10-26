@@ -72,12 +72,12 @@ export default function ReviewApplicationPage() {
   return (
     <PageShell hideFooter>
       <div className="mx-auto max-w-4xl px-[6.5rem] py-10">
-        <h1 className="text-2xl font-bold text-black">Review Application</h1>
+        <h1 className="text-2xl font-bold text-black text-center">REVIEW APPLICATION</h1>
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="font-semibold text-black">
-              Selected Universities
+              SELECTED UNIVERSITIES
             </div>
             <button
               onClick={() => navigate('/apply/select')}
@@ -104,7 +104,7 @@ export default function ReviewApplicationPage() {
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 flex items-center gap-3">
-            <div className="font-semibold text-black">Student Profile</div>
+            <div className="font-semibold text-black">STUDENT PROFILE</div>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
                 stats.profileCompletion >= 80
@@ -155,7 +155,7 @@ export default function ReviewApplicationPage() {
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 font-semibold text-black">
-            Additional Essay Questions
+            ADDITIONAL ESSAY QUESTIONS
           </div>
           <div className="space-y-5">
             {essays.map((q) => (
@@ -184,7 +184,7 @@ export default function ReviewApplicationPage() {
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 font-semibold text-black">
-            Submission Summary
+            SUBMISSION SUMMARY
           </div>
           <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
             <span>{selectedUniversities.length} universities selected</span>
@@ -239,7 +239,7 @@ function ReviewRow({
       }`}
     >
       <div>
-        <div className="text-sm font-semibold text-black">{title}</div>
+        <div className="text-sm font-semibold uppercase text-black">{title}</div>
         <p className="mt-1 text-sm text-gray-600">{text}</p>
       </div>
       <button
