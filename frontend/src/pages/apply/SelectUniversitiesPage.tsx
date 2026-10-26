@@ -86,21 +86,21 @@ export default function SelectUniversitiesPage() {
       <div className="mx-auto max-w-[1100px] px-[6.5rem] py-8">
         <div className="flex flex-col gap-4 rounded-full border border-black px-6 py-3 md:flex-row md:items-center md:divide-x md:divide-gray-300">
           <FilterDropdown
-            label="Country"
+            label="COUNTRY"
             value={country}
             placeholder="Select country"
             options={country && !countries.includes(country) ? [country, ...countries] : countries}
             onChange={(value) => updateFilters({ country: value })}
           />
           <FilterDropdown
-            label="Location"
+            label="LOCATION"
             value={location}
             placeholder={ALL_LOCATIONS}
             options={[ALL_LOCATIONS, ...cities]}
             onChange={(value) => updateFilters({ location: value })}
           />
           <FilterDropdown
-            label="Field of Study"
+            label="FIELD OF STUDY"
             value={field}
             placeholder={ALL_FIELDS}
             options={[ALL_FIELDS, ...fields]}

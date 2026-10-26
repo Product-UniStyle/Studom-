@@ -238,7 +238,7 @@ export default function UniversitySearchPage() {
         {/* Filter bar */}
         <div className="flex flex-col gap-4 rounded-full border border-black px-6 py-3 md:flex-row md:items-center md:gap-0 md:divide-x md:divide-gray-300">
           <FilterDropdown
-            label="Country"
+            label="COUNTRY"
             value={country}
             placeholder="Select country"
             loading={facetsLoading}
@@ -249,7 +249,7 @@ export default function UniversitySearchPage() {
             }}
           />
           <FilterDropdown
-            label="Location"
+            label="LOCATION"
             value={location}
             placeholder="Select location"
             loading={citiesLoading}
@@ -260,7 +260,7 @@ export default function UniversitySearchPage() {
             }}
           />
           <FilterDropdown
-            label={isSchool ? 'Grades' : 'Field of Study'}
+            label={isSchool ? 'GRADES' : 'FIELD OF STUDY'}
             value={field}
             placeholder={isSchool ? 'Select grade' : 'Select field of study'}
             loading={facetsLoading}
@@ -270,7 +270,7 @@ export default function UniversitySearchPage() {
             }}
           />
           <FilterDropdown
-            label={isTuition ? 'Mode' : 'Additional Filters'}
+            label={isTuition ? 'MODE' : 'ADDITIONAL FILTERS'}
             value={additional}
             placeholder={isTuition ? 'Select mode' : 'QS Ranking, Tuition Fees, Student Population...'}
             options={isTuition ? MODE_OPTIONS : ['All', ...ADDITIONAL_FILTERS]}
