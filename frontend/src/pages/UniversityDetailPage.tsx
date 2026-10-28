@@ -244,7 +244,7 @@ export default function UniversityDetailPage() {
                 <div>
                   <div className="text-xs text-gray-500">QS RANKING</div>
                   <div className="text-lg font-bold text-brand-blue">
-                    {uni.qsRank ?? 'Not Ranked'}
+                    {uni.qsRank ?? 'N/A'}
                   </div>
                 </div>
               </div>
