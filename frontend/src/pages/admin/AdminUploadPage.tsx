@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { UploadCloud, LogOut, Landmark, Newspaper, Users, CalendarDays, MessageSquare } from 'lucide-react'
+import { UploadCloud, LogOut, Landmark, Newspaper, Users, CalendarDays, MessageSquare, Menu, X } from 'lucide-react'
 import {
   clearAdminToken,
   getAdminToken,
@@ -25,6 +25,7 @@ export default function AdminUploadPage() {
   const [tab, setTab] = useState<Tab>('university')
   const [activeImport, setActiveImport] = useState<ImportKind | null>(null)
   const [tableRefreshKey, setTableRefreshKey] = useState(0)
+  const [navOpen, setNavOpen] = useState(false)
 
   useEffect(() => {
     if (!getAdminToken()) navigate('/admin/login', { replace: true })
@@ -48,31 +49,51 @@ export default function AdminUploadPage() {
   return (
     <div className="min-h-screen bg-gray-50 font-admin">
       <header className="border-b border-gray-200 bg-white px-8 py-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-6">
-            <h1 className="text-lg font-semibold text-black">STUDOM ADMIN</h1>
-            <nav className="flex gap-1">
+        <div className="flex items-center gap-4">
+          <button onClick={() => setNavOpen(true)} aria-label="Open menu" className="text-black hover:opacity-75">
+            <Menu className="h-6 w-6" />
+          </button>
+          <h1 className="text-lg font-semibold text-black">STUDOM ADMIN</h1>
+        </div>
+      </header>
+
+      {navOpen && (
+        <div className="fixed inset-0 z-50 flex" onClick={() => setNavOpen(false)}>
+          <div className="absolute inset-0 bg-black/40" />
+          <div className="relative flex h-full w-72 flex-col bg-white sm:w-80" onClick={(e) => e.stopPropagation()}>
+            <div className="flex items-center justify-between border-b border-gray-200 p-4">
+              <h2 className="text-lg font-semibold text-black">STUDOM ADMIN</h2>
+              <button onClick={() => setNavOpen(false)} aria-label="Close menu" className="text-gray-500 hover:text-black">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <nav className="flex-1 space-y-0.5 overflow-y-auto p-2">
               {tabs.map((t) => (
                 <button
                   key={t.key}
-                  onClick={() => setTab(t.key)}
-                  className={`flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium transition-colors ${
-                    tab === t.key ? 'bg-brand-blue text-white' : 'text-gray-500 hover:text-black'
+                  onClick={() => { setTab(t.key); setNavOpen(false) }}
+                  className={`flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition-colors ${
+                    tab === t.key ? 'bg-brand-blue text-white' : 'text-gray-600 hover:bg-gray-50 hover:text-black'
                   }`}
                 >
                   <t.icon className="h-4 w-4" /> {t.label}
                 </button>
               ))}
             </nav>
+            <div className="flex items-center justify-between gap-3 border-t border-gray-200 p-4">
+              <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-medium capitalize text-gray-600">
+                {getAdminRole()}
+              </span>
+              <button
+                onClick={handleLogout}
+                className="flex items-center gap-2 text-sm text-gray-600 hover:text-black"
+              >
+                <LogOut className="h-4 w-4" /> Logout
+              </button>
+            </div>
           </div>
-          <button
-            onClick={handleLogout}
-            className="flex items-center gap-2 text-sm text-gray-600 hover:text-black"
-          >
-            <LogOut className="h-4 w-4" /> Logout
-          </button>
         </div>
-      </header>
+      )}
 
       <main className="mx-auto max-w-7xl px-6 py-10">
         {tab === 'university' && (
