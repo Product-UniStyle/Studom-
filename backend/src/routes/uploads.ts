@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import multer from 'multer';
 import { requireEditorOrAdmin } from '../middleware/adminAuth';
-import { uploadImageToS3, sanitizeFolderSegment } from '../lib/s3';
+import { uploadPhotoToS3, sanitizeFolderSegment } from '../lib/s3';
 
 const router = Router();
 // Kept under 4.5MB — Vercel's serverless request body limit. Larger
@@ -37,7 +37,7 @@ router.post('/image', requireEditorOrAdmin, upload.single('file'), async (req, r
   }
 
   try {
-    const url = await uploadImageToS3(req.file.buffer, req.file.originalname, req.file.mimetype, folder);
+    const url = await uploadPhotoToS3(req.file.buffer, req.file.originalname, req.file.mimetype, folder);
     res.json({ url });
   } catch (err) {
     res.status(500).json({ error: err instanceof Error ? err.message : 'Upload failed' });
