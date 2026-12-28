@@ -242,8 +242,8 @@ export default function UniversityDetailPage() {
               </div>
             </div>
           </div>
-          <div className="w-full rounded-xl border border-gray-100 p-6 shadow-sm lg:mb-2 lg:w-[calc((100%_-_5rem)/3)] lg:shrink-0">
-            <div className="flex items-center gap-2 2xl:gap-6">
+          <div className="w-full rounded-xl border border-gray-100 p-4 shadow-sm sm:p-6 lg:mb-2 lg:p-4 xl:p-6 lg:w-[calc((100%_-_5rem)/3)] lg:shrink-0">
+            <div className="flex flex-wrap items-center gap-2 min-[360px]:flex-nowrap 2xl:gap-6">
               {hasRating && (
                 <>
                   <div className="flex items-center gap-2 2xl:gap-3">
@@ -349,7 +349,7 @@ export default function UniversityDetailPage() {
             <h2 className="mb-6 text-lg font-bold uppercase text-black">
               What inclusions does {uni.name} offer
             </h2>
-            <div className="grid grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-3 md:grid-cols-5">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:gap-x-8 sm:grid-cols-3 lg:grid-cols-5">
               {inclusions.map((item) => {
                 const Icon = getInclusionIcon(item.label)
                 return (

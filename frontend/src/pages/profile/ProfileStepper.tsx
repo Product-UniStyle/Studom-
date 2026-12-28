@@ -32,7 +32,7 @@ export default function ProfileStepper({ current }: { current: number }) {
               {step < STEPS.length && (
                 <div
                   className={cn(
-                    'mx-1 h-0.5 flex-1',
+                    'mx-0.5 h-0.5 flex-1 sm:mx-1',
                     step < current ? 'bg-blue-500' : 'bg-gray-200'
                   )}
                 />
@@ -40,7 +40,7 @@ export default function ProfileStepper({ current }: { current: number }) {
             </div>
             <div
               className={cn(
-                'mt-2 max-w-[6.5rem] text-center text-xs font-medium',
+                'mt-2 max-w-[6.5rem] text-center text-[10px] font-medium sm:text-xs',
                 active ? 'text-brand-blue' : done ? 'text-black' : 'text-gray-400'
               )}
             >

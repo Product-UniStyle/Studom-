@@ -196,11 +196,11 @@ function SettingsSection({
           <div
             key={r.title}
             onClick={r.onClick}
-            className={`flex items-center justify-between rounded-2xl border border-gray-200 p-5 ${
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 p-5 ${
               r.onClick ? 'cursor-pointer hover:bg-gray-50' : ''
             }`}
           >
-            <div className="flex items-start gap-3">
+            <div className="flex min-w-0 flex-1 basis-56 items-start gap-3">
               <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-blue-50 text-brand-blue">
                 <r.icon className="h-5 w-5" />
               </div>
@@ -209,9 +209,9 @@ function SettingsSection({
                 <div className="mt-0.5 text-sm text-gray-500">{r.sub}</div>
               </div>
             </div>
-            <div className="flex shrink-0 items-center gap-2 text-sm text-gray-500">
-              {r.value}
-              <ChevronRight className="h-4 w-4 text-gray-300" />
+            <div className="ml-auto flex min-w-0 max-w-full items-center gap-2 text-sm text-gray-500">
+              <span className="truncate">{r.value}</span>
+              <ChevronRight className="h-4 w-4 shrink-0 text-gray-300" />
             </div>
           </div>
         ))}

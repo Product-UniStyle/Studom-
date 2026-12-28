@@ -28,7 +28,7 @@ function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function Footer() {
   return (
     <footer className="w-full bg-black text-white">
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-14">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-14">
         <div className="flex flex-col justify-between gap-10 md:flex-row">
           <div>
             <img src="/logo.png" alt="Studom" className="h-12 w-auto" />
@@ -59,7 +59,7 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800">
-        <div className="mx-auto max-w-[1440px] px-[6.5rem] py-6 text-center font-footerNav font-extralight">
+        <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-6 text-center font-footerNav font-extralight">
           <p className="text-sm text-gray-300">
             © Copyright 2026-27 STUDOM – All Rights Reserved.
           </p>
@@ -68,8 +68,8 @@ export default function Footer() {
       </div>
 
       <div className="border-t border-gray-800">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-[6.5rem] py-4 font-footerNav text-xs font-extralight text-gray-400 lg:flex-row">
-          <div className="flex items-center gap-4">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-4 px-5 sm:px-8 xl:px-[6.5rem] py-4 font-footerNav text-xs font-extralight text-gray-400 lg:flex-row">
+          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
             <Link to="/privacy">Privacy</Link>
             <span>·</span>
             <Link to="/terms">Terms</Link>

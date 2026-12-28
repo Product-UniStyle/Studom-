@@ -52,7 +52,7 @@ export default function EventDetailPage() {
   if (loading) {
     return (
       <PageShell>
-        <p className="mx-auto max-w-[1440px] px-[6.5rem] py-20 text-center text-gray-400">Loading...</p>
+        <p className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-20 text-center text-gray-400">Loading...</p>
       </PageShell>
     )
   }
@@ -60,7 +60,7 @@ export default function EventDetailPage() {
   if (error || !event) {
     return (
       <PageShell>
-        <p className="mx-auto max-w-[1440px] px-[6.5rem] py-20 text-center text-red-600">{error || 'Event not found.'}</p>
+        <p className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-20 text-center text-red-600">{error || 'Event not found.'}</p>
       </PageShell>
     )
   }
@@ -72,7 +72,7 @@ export default function EventDetailPage() {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-8">
         <div className="text-sm text-gray-500">
           <Link to="/events" className="text-brand-blue hover:underline">
             Events
@@ -190,7 +190,7 @@ export default function EventDetailPage() {
               )}
             </div>
             {(event.venue || event.venueAddress) && (
-              <div className="mt-3 flex items-start justify-between gap-3">
+              <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
                 <div className="flex items-start gap-2 text-sm text-gray-600">
                   <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gray-400" />
                   <div>

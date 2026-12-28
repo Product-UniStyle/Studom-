@@ -79,7 +79,7 @@ export default function AdminArticleForm({ kind, article, onSaved, onCancel }: A
     <form onSubmit={handleSubmit} className="space-y-4">
       <TextField label="Title" name="title" defaultValue={article.title} required />
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ImageUploadField
           label="Cover Image"
           name="coverImage"
@@ -92,7 +92,7 @@ export default function AdminArticleForm({ kind, article, onSaved, onCancel }: A
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <TextField label="Destination" name="destination" defaultValue={article.destination} />
         <TextField label="Type" name="type" defaultValue={article.type} />
         <TextField

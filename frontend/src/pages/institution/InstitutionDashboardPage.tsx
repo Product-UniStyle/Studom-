@@ -97,9 +97,9 @@ export default function InstitutionDashboardPage() {
         <StatCard icon={PenSquare} value={String(stats.pageViews)} label="University Page Views" linkLabel="View analytics" to="/institution/university-page" color="purple" />
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <div className="rounded-2xl border border-gray-200 p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-black uppercase">Recent Applications</h2>
             <Link to="/institution/applications" className="text-sm font-medium text-brand-blue">
               View all applications →
@@ -110,7 +110,7 @@ export default function InstitutionDashboardPage() {
           ) : (
             <div className="divide-y divide-gray-100">
               {applications.slice(0, 5).map((a) => (
-                <div key={a._id} className="flex items-center justify-between gap-3 py-3">
+                <div key={a._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
                     <div className="text-sm font-medium text-black">{a.studentId.fullName}</div>
                     <div className="text-xs text-gray-400">{a.course || '-'}</div>
@@ -130,7 +130,7 @@ export default function InstitutionDashboardPage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <h2 className="font-semibold text-black uppercase">Contributor Requests</h2>
             <Link to="/institution/contributors" className="text-sm font-medium text-brand-blue">
               View all requests →
@@ -141,7 +141,7 @@ export default function InstitutionDashboardPage() {
           ) : (
             <div className="divide-y divide-gray-100">
               {contributors.slice(0, 5).map((c) => (
-                <div key={c._id} className="flex items-center justify-between gap-3 py-3">
+                <div key={c._id} className="flex flex-wrap items-center justify-between gap-3 py-3">
                   <div>
                     <div className="text-sm font-medium text-black">{c.name}</div>
                     <div className="text-xs text-gray-400">{c.type || '-'}</div>
@@ -162,13 +162,13 @@ export default function InstitutionDashboardPage() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-gray-200 p-6">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
           <h2 className="font-semibold text-black uppercase">Manage University Page</h2>
           <Link to="/institution/university-page" className="text-sm font-medium text-brand-blue">
             Preview Public Page ↗
           </Link>
         </div>
-        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-6 sm:grid-cols-3 2xl:grid-cols-6">
           {MANAGE_SECTIONS.map((s) => (
             <div key={s.title} className="text-center">
               <div className="mx-auto flex h-11 w-11 items-center justify-center rounded-full bg-blue-50 text-brand-blue">

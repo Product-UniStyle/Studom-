@@ -284,7 +284,7 @@ export default function UniversitySearchPage() {
     <PageShell>
       <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 xl:px-[6.5rem]">
         {/* Filter bar */}
-        <div className="flex flex-col gap-4 rounded-3xl border border-black px-6 py-3 md:flex-row md:rounded-full md:items-center md:gap-0 md:divide-x md:divide-gray-300">
+        <div className="flex flex-col gap-4 rounded-3xl border border-black px-6 py-3 lg:flex-row lg:items-center lg:gap-0 lg:divide-x lg:divide-gray-300 lg:rounded-full">
           <FilterDropdown
             label="COUNTRY"
             value={country}
@@ -337,7 +337,7 @@ export default function UniversitySearchPage() {
               updateParams({ additional: v === 'All' ? undefined : v }, { resetPage: true })
             }
           />
-          <div className="flex justify-center pl-0 md:pl-6">
+          <div className="flex justify-center pl-0 lg:pl-6">
             <button
               onClick={handleSearch}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600"

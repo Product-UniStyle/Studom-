@@ -86,7 +86,7 @@ export default function AdminEventForm({ event, onSaved, onCancel }: AdminEventF
 
       <UniversityPicker name="universityId" defaultValue={event?.universityId} required />
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <ImageUploadField
           label="Cover Image"
           name="coverImage"
@@ -99,18 +99,18 @@ export default function AdminEventForm({ event, onSaved, onCancel }: AdminEventF
         </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <TextField label="Date" name="date" type="date" defaultValue={toDateInputValue(event?.date)} required />
         <TextField label="Time" name="time" defaultValue={event?.time} placeholder="e.g. 6:00 PM" />
         <TextField label="Registration Deadline" name="registrationDeadline" type="date" defaultValue={toDateInputValue(event?.registrationDeadline)} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Venue" name="venue" defaultValue={event?.venue} />
         <TextField label="Venue Address" name="venueAddress" defaultValue={event?.venueAddress} />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <TextField label="Latitude" name="latitude" type="number" defaultValue={event?.latitude} />
         <TextField label="Longitude" name="longitude" type="number" defaultValue={event?.longitude} />
         <TextField label="Language" name="language" defaultValue={event?.language} />
@@ -127,7 +127,7 @@ export default function AdminEventForm({ event, onSaved, onCancel }: AdminEventF
         <TextField label="Registration Info" name="registrationInfo" defaultValue={event?.registrationInfo} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Organiser Contact Email" name="organiserContactEmail" type="email" defaultValue={event?.organiserContactEmail} />
         <TextField label="Organiser Contact Phone" name="organiserContactPhone" defaultValue={event?.organiserContactPhone} />
       </div>

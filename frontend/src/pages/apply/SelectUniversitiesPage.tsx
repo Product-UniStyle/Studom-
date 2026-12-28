@@ -83,8 +83,8 @@ export default function SelectUniversitiesPage() {
 
   return (
     <PageShell hideFooter>
-      <div className="mx-auto max-w-[1100px] px-[6.5rem] py-8">
-        <div className="flex flex-col gap-4 rounded-full border border-black px-6 py-3 md:flex-row md:items-center md:divide-x md:divide-gray-300">
+      <div className="mx-auto max-w-[1100px] px-5 sm:px-8 lg:px-[6.5rem] py-8">
+        <div className="flex flex-col gap-4 rounded-3xl border border-black px-6 py-3 lg:flex-row lg:items-center lg:divide-x lg:divide-gray-300 lg:rounded-full">
           <FilterDropdown
             label="COUNTRY"
             value={country}
@@ -106,7 +106,7 @@ export default function SelectUniversitiesPage() {
             options={[ALL_FIELDS, ...fields]}
             onChange={(value) => updateFilters({ field: value })}
           />
-          <div className="flex justify-center pl-0 md:pl-6">
+          <div className="flex justify-center pl-0 lg:pl-6">
             <button
               onClick={() => setUniversitySearch((previous) => ({ ...previous, applied: true }))}
               className="flex h-11 w-11 items-center justify-center rounded-full bg-red-500 text-white hover:bg-red-600"

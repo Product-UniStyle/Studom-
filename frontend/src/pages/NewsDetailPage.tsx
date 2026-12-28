@@ -71,7 +71,7 @@ export default function NewsDetailPage() {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-10">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-10">
         <h1 className="text-3xl font-bold uppercase text-brand-blue">News</h1>
 
         {loading ? (

@@ -64,7 +64,7 @@ export default function StudentDashboardPage() {
         <StatCard icon={UserCircle2} value={`${stats.profileCompletion}%`} label="Profile Completion" />
       </div>
 
-      <div className="mt-8 grid grid-cols-1 gap-6 lg:grid-cols-2">
+      <div className="mt-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
         <div className="rounded-2xl border border-gray-200 p-6">
           <h2 className="mb-4 font-semibold uppercase text-black">My Applications</h2>
           {applications.length === 0 ? (
@@ -76,13 +76,13 @@ export default function StudentDashboardPage() {
               {applications.map((a) => (
                 <div
                   key={a._id}
-                  className="flex items-center justify-between gap-3 py-3"
+                  className="flex flex-wrap items-center justify-between gap-3 py-3 sm:flex-nowrap"
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex w-full min-w-0 items-center gap-3 sm:w-auto sm:flex-1">
                     <SafeImage
                       src={a.universityId.logo}
                       alt=""
-                      className="h-9 w-9 rounded-md border border-gray-100 object-contain p-1"
+                      className="h-9 w-9 shrink-0 rounded-md border border-gray-100 object-contain p-1"
                     />
                     <div>
                       <div className="text-sm font-medium text-black">

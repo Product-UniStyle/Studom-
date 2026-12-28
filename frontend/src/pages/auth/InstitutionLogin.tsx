@@ -28,12 +28,12 @@ export default function InstitutionLogin() {
 
   return (
     <PageShell hideFooter>
-      <div className="mx-auto max-w-2xl px-6 py-16 md:px-10">
-        <h1 className="font-script whitespace-nowrap text-center text-lg uppercase text-brand-blue sm:text-xl md:text-2xl">
+      <div className="mx-auto max-w-2xl px-5 py-10 sm:px-6 sm:py-16 md:px-10">
+        <h1 className="font-script text-center sm:whitespace-nowrap text-lg uppercase text-brand-blue sm:text-xl md:text-2xl">
           Login to Your Institution Account
         </h1>
 
-        <form onSubmit={handleSubmit} className="mt-10 space-y-6 rounded-2xl border border-gray-100 p-8 shadow-sm">
+        <form onSubmit={handleSubmit} className="mt-10 space-y-6 rounded-2xl border border-gray-100 p-5 sm:p-8 shadow-sm">
           <TextField
             label="Official University Email"
             required

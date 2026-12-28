@@ -31,7 +31,7 @@ export default function FilterDropdown({
   }, [open])
 
   return (
-    <div ref={containerRef} className="relative flex-1 px-0 md:px-6">
+    <div ref={containerRef} className="relative flex-1 px-0 lg:px-6">
       <div className="text-sm font-semibold text-black">{label}</div>
       <button
         type="button"

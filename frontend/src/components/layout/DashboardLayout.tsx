@@ -18,6 +18,12 @@ interface DashboardLayoutProps {
   children: React.ReactNode
 }
 
+/** Keeps the current page's link visible in the sideways menu. */
+function scrollIntoRow(link: HTMLAnchorElement | null) {
+  const row = link?.parentElement
+  if (link && row) row.scrollLeft = link.offsetLeft - (row.clientWidth - link.offsetWidth) / 2
+}
+
 export default function DashboardLayout({
   navItems,
   userName,
@@ -30,8 +36,30 @@ export default function DashboardLayout({
   return (
     <div className="flex min-h-screen flex-col bg-white">
       <Header />
-      <div className="mx-auto flex w-full max-w-[1440px] flex-1 gap-8 px-[6.5rem] py-8">
-        <aside className="hidden w-64 shrink-0 flex-col md:flex">
+      <div className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col gap-6 px-5 sm:px-8 xl:px-[6.5rem] py-6 lg:flex-row lg:gap-8 lg:py-8">
+        {/* On small screens the side menu becomes a row that scrolls sideways. */}
+        <nav className="relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:hidden [&::-webkit-scrollbar]:hidden">
+          {navItems.map((item) => {
+            const active = location.pathname === item.to
+            const Icon = item.icon
+            return (
+              <Link
+                key={item.to}
+                to={item.to}
+                ref={active ? scrollIntoRow : undefined}
+                className={cn(
+                  'flex shrink-0 items-center gap-2 rounded-full border border-gray-200 px-4 py-2 text-sm font-medium text-gray-600',
+                  active && 'border-brand-blue bg-blue-50 text-brand-blue'
+                )}
+              >
+                <Icon className="h-4 w-4" />
+                {item.label}
+              </Link>
+            )
+          })}
+        </nav>
+
+        <aside className="hidden w-64 shrink-0 flex-col lg:flex">
           <div className="mb-8 flex items-center gap-3">
             <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-50 text-brand-blue">
               <span className="text-lg font-semibold">

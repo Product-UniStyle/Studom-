@@ -25,7 +25,7 @@ export default function Modal({
         onClick={(e) => e.stopPropagation()}
       >
         <div
-          className={`sticky top-0 z-40 flex items-center border-b border-gray-100 bg-white px-6 py-4 ${
+          className={`sticky top-0 z-40 flex items-center border-b border-gray-100 bg-white px-4 py-4 sm:px-6 ${
             centerTitle ? 'justify-center' : 'justify-between'
           }`}
         >
@@ -34,12 +34,12 @@ export default function Modal({
             type="button"
             aria-label="Close dialog"
             onClick={onClose}
-            className={`text-gray-400 hover:text-black ${centerTitle ? 'absolute right-6 top-1/2 -translate-y-1/2' : ''}`}
+            className={`text-gray-400 hover:text-black ${centerTitle ? 'absolute right-4 sm:right-6 top-1/2 -translate-y-1/2' : ''}`}
           >
             <X className="h-5 w-5" />
           </button>
         </div>
-        <div className="p-6">{children}</div>
+        <div className="p-4 sm:p-6">{children}</div>
       </div>
     </div>
   )

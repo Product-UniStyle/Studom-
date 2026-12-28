@@ -67,7 +67,7 @@ export default function EventsListPage() {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-10">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-10">
         <h1 className="text-3xl font-bold uppercase text-brand-blue">Events</h1>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
@@ -121,7 +121,7 @@ export default function EventsListPage() {
           </div>
 
           {tab === 'upcoming' && (
-            <div className="flex shrink-0 gap-2">
+            <div className="flex flex-wrap gap-2">
               {(['recent', 'late', 'all'] as const).map((s) => (
                 <button
                   key={s}

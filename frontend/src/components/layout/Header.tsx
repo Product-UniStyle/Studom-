@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
-import { User, Landmark } from 'lucide-react'
+import { Landmark, Menu, User, X } from 'lucide-react'
 import { cn } from '../../lib/utils'
 import { getStudentToken, getStudentMe, clearStudentToken } from '../../lib/studentApi'
 import { getInstitutionToken, getInstitutionMe, clearInstitutionToken } from '../../lib/institutionApi'
@@ -10,6 +10,12 @@ const NAV_LINKS = [
   { label: 'EVENTS', to: '/events' },
   { label: 'NEWS', to: '/news' },
   { label: 'BLOG', to: '/blog' },
+]
+
+// Shown in the small-screen menu, where the login buttons are only icons.
+const LOGIN_LINKS = [
+  { label: 'STUDENT LOGIN', to: '/student/login' },
+  { label: 'INSTITUTION LOGIN', to: '/institution/login' },
 ]
 
 export default function Header() {
@@ -22,6 +28,7 @@ export default function Header() {
   const [hasInstitutionToken, setHasInstitutionToken] = useState(() => Boolean(getInstitutionToken()))
   const [studentName, setStudentName] = useState<string | null>(null)
   const [institutionName, setInstitutionName] = useState<string | null>(null)
+  const [menuOpen, setMenuOpen] = useState(false)
 
   useEffect(() => {
     if (!hasStudentToken) return
@@ -54,13 +61,13 @@ export default function Header() {
   }, [hasInstitutionToken])
 
   return (
-    <header className="w-full border-b border-gray-200 bg-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-[6.5rem] py-4">
+    <header className="relative w-full border-b border-gray-200 bg-white">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 lg:grid lg:grid-cols-[1fr_auto_1fr] px-5 sm:px-8 xl:px-[6.5rem] py-4">
         <Link to="/" className="justify-self-start shrink-0">
-          <img src="/logo.png" alt="Studom" className="h-12 w-auto" />
+          <img src="/logo.png" alt="Studom" className="h-10 w-auto sm:h-12" />
         </Link>
 
-        <nav className="hidden items-center gap-8 justify-self-center md:flex">
+        <nav className="hidden items-center gap-6 justify-self-center lg:flex xl:gap-8">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.to}
@@ -75,7 +82,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center justify-self-end gap-4">
+        <div className="flex items-center justify-self-end gap-2 sm:gap-4">
           <div className="hidden h-6 w-px bg-gray-300 lg:block" />
 
           {hasStudentToken ? (
@@ -95,7 +102,8 @@ export default function Header() {
           ) : !hasInstitutionToken ? (
             <Link
               to="/student/login"
-              className="flex items-center gap-1.5 rounded-full border border-gray-300 px-4 py-2 font-script text-sm font-medium text-black hover:bg-gray-50"
+              aria-label="Student Login"
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-full border border-gray-300 px-4 py-2 font-script text-sm font-medium text-black hover:bg-gray-50"
             >
               <User className="h-4 w-4" />
               <span className="hidden sm:inline">Student Login</span>
@@ -119,14 +127,43 @@ export default function Header() {
           ) : !hasStudentToken ? (
             <Link
               to="/institution/login"
-              className="flex items-center gap-1.5 rounded-full bg-brand-blue px-4 py-2 font-script text-sm font-medium text-white hover:bg-brand-blue/90"
+              aria-label="Institution Login"
+              className="flex items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-blue px-4 py-2 font-script text-sm font-medium text-white hover:bg-brand-blue/90"
             >
               <Landmark className="h-4 w-4" />
               <span className="hidden sm:inline">Institution Login</span>
             </Link>
           ) : null}
+
+          <button
+            type="button"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close menu' : 'Open menu'}
+            aria-expanded={menuOpen}
+            className="-mr-2 flex h-10 w-10 items-center justify-center rounded-full text-black hover:bg-gray-50 lg:hidden"
+          >
+            {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+          </button>
         </div>
       </div>
+
+      {menuOpen && (
+        <nav className="absolute inset-x-0 top-full z-40 border-b border-t border-gray-200 bg-white px-5 py-2 shadow-lg sm:px-8 lg:hidden">
+          {[...NAV_LINKS, ...(hasStudentToken || hasInstitutionToken ? [] : LOGIN_LINKS)].map((link) => (
+            <Link
+              key={link.to}
+              to={link.to}
+              onClick={() => setMenuOpen(false)}
+              className={cn(
+                'block py-3 text-base font-medium text-gray-800',
+                location.pathname === link.to && 'font-semibold text-brand-blue'
+              )}
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
     </header>
   )
 }

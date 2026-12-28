@@ -80,7 +80,7 @@ export default function AdminArticlesTab() {
 
   return (
     <div>
-      <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
         <div className="flex gap-2">
           <button
             onClick={() => setKind('news')}
@@ -107,12 +107,12 @@ export default function AdminArticlesTab() {
         </button>
       </div>
 
-      <div className="mt-6 rounded-2xl border border-gray-100 bg-white p-8 shadow-sm">
-        <div className="flex items-center justify-between gap-4">
+      <div className="mt-6 rounded-2xl border border-gray-100 bg-white p-5 sm:p-8 shadow-sm">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <h2 className="text-lg font-semibold text-black">
             {kindLabel} ({total})
           </h2>
-          <div className="relative w-72">
+          <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
               value={search}
@@ -129,7 +129,7 @@ export default function AdminArticlesTab() {
         {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
 
         <div className="mt-6 overflow-x-auto">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-gray-100 text-gray-500">
                 <th className="pb-3 pr-4 font-medium">Cover</th>

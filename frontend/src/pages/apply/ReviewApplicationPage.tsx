@@ -59,7 +59,7 @@ export default function ReviewApplicationPage() {
   if (loading || !student || !stats) {
     return (
       <PageShell hideFooter>
-        <p className="mx-auto max-w-4xl px-[6.5rem] py-20 text-center text-gray-400">{error || 'Loading...'}</p>
+        <p className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-[6.5rem] py-20 text-center text-gray-400">{error || 'Loading...'}</p>
       </PageShell>
     )
   }
@@ -71,7 +71,7 @@ export default function ReviewApplicationPage() {
 
   return (
     <PageShell hideFooter>
-      <div className="mx-auto max-w-4xl px-[6.5rem] py-10">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-[6.5rem] py-10">
         <h1 className="text-2xl font-bold text-black text-center">REVIEW APPLICATION</h1>
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
@@ -103,7 +103,7 @@ export default function ReviewApplicationPage() {
         </div>
 
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
-          <div className="mb-4 flex items-center gap-3">
+          <div className="mb-4 flex flex-wrap items-center gap-3">
             <div className="font-semibold text-black">STUDENT PROFILE</div>
             <span
               className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${
@@ -201,7 +201,7 @@ export default function ReviewApplicationPage() {
 
         {error && <p className="mt-6 text-sm text-red-600">{error}</p>}
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-8 flex items-center justify-between gap-3">
           <button
             onClick={() => navigate('/apply/essays')}
             className="rounded-full border border-gray-300 px-6 py-2.5 text-sm font-medium text-black hover:bg-gray-50"

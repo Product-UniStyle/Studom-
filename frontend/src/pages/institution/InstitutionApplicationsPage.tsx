@@ -176,7 +176,7 @@ export default function InstitutionApplicationsPage() {
         </p>
       ) : (
         <div className="mt-3 overflow-x-auto rounded-2xl border border-gray-200">
-          <table className="w-full text-left text-sm">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead>
               <tr className="border-b border-gray-100 text-xs uppercase text-gray-400">
                 <th className="px-5 py-3 font-medium">Student Name</th>

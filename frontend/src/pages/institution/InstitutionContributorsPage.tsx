@@ -110,44 +110,46 @@ export default function InstitutionContributorsPage() {
             {contributors.length === 0 ? 'No contributor requests yet.' : 'No contributors match your search.'}
           </p>
         ) : (
-          <table className="w-full text-left text-sm">
-            <thead>
-              <tr className="border-b border-gray-100 text-xs uppercase text-gray-400">
-                <th className="py-3 font-medium">Name</th>
-                <th className="py-3 font-medium">Contributor Type</th>
-                <th className="py-3 font-medium">Submitted On</th>
-                <th className="py-3 font-medium">Status</th>
-                <th className="py-3 font-medium">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-gray-100">
-              {filtered.map((c) => (
-                <tr key={c._id}>
-                  <td className="py-4 font-medium text-black">{c.name}</td>
-                  <td className="py-4 text-gray-500">{c.type || '-'}</td>
-                  <td className="py-4 text-gray-500">
-                    {new Date(c.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
-                  </td>
-                  <td className="py-4">
-                    <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusBadgeClass(c.status)}`}>
-                      {c.status}
-                    </span>
-                  </td>
-                  <td className="py-4">
-                    <button
-                      onClick={() => {
-                        setActionError(null)
-                        setSelected(c)
-                      }}
-                      className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-black hover:bg-gray-50"
-                    >
-                      View Request
-                    </button>
-                  </td>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-left text-sm">
+              <thead>
+                <tr className="border-b border-gray-100 text-xs uppercase text-gray-400">
+                  <th className="py-3 font-medium">Name</th>
+                  <th className="py-3 font-medium">Contributor Type</th>
+                  <th className="py-3 font-medium">Submitted On</th>
+                  <th className="py-3 font-medium">Status</th>
+                  <th className="py-3 font-medium">Action</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody className="divide-y divide-gray-100">
+                {filtered.map((c) => (
+                  <tr key={c._id}>
+                    <td className="py-4 font-medium text-black">{c.name}</td>
+                    <td className="py-4 text-gray-500">{c.type || '-'}</td>
+                    <td className="py-4 text-gray-500">
+                      {new Date(c.date).toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' })}
+                    </td>
+                    <td className="py-4">
+                      <span className={`rounded-full px-2.5 py-1 text-xs font-medium ${statusBadgeClass(c.status)}`}>
+                        {c.status}
+                      </span>
+                    </td>
+                    <td className="py-4">
+                      <button
+                        onClick={() => {
+                          setActionError(null)
+                          setSelected(c)
+                        }}
+                        className="rounded-lg border border-gray-200 px-3 py-1.5 text-sm font-medium text-black hover:bg-gray-50"
+                      >
+                        View Request
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
       </div>
 

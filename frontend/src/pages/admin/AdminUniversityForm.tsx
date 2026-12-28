@@ -115,7 +115,7 @@ export default function AdminUniversityForm({ university, onSaved, onCancel }: A
         <TextField label="Sheet ID" name="_sourceId" defaultValue={university.sourceId} disabled />
       )}
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Name" name="name" defaultValue={university.name} required />
         <SelectField
           label="Type"
@@ -133,21 +133,21 @@ export default function AdminUniversityForm({ university, onSaved, onCancel }: A
         <TextField label="Course" name="course" defaultValue={university.course} />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <TextField label="QS Rank" name="qsRank" type="number" defaultValue={university.qsRank} />
         <TextField label="UAE Rank" name="uaeRank" type="number" defaultValue={university.uaeRank} />
         <TextField label="UAE Score" name="uaeScore" type="number" defaultValue={university.uaeScore} />
         <TextField label="Overall Score" name="overallScore" type="number" defaultValue={university.overallScore} />
       </div>
 
-      <div className="grid grid-cols-4 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <TextField label="Latitude" name="latitude" type="number" defaultValue={university.latitude} />
         <TextField label="Longitude" name="longitude" type="number" defaultValue={university.longitude} />
         <TextField label="Cost of Living" name="costOfLiving" type="number" defaultValue={university.costOfLiving} />
         <TextField label="Student Population" name="studentPopulation" type="number" defaultValue={university.studentPopulation} />
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Aggregate Rating" name="aggregateRating" type="number" step="0.1" defaultValue={university.aggregateRating} />
         <TextField label="Aggregate Review Count" name="aggregateReviewCount" type="number" defaultValue={university.aggregateReviewCount} />
       </div>
@@ -155,12 +155,12 @@ export default function AdminUniversityForm({ university, onSaved, onCancel }: A
       <TextField label="Google Map Link" name="googleMapLink" defaultValue={university.googleMapLink} />
       <TextField label="Website" name="website" defaultValue={university.detail?.website} />
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <TextField label="Fields of Study (comma-separated)" name="fieldsOfStudy" defaultValue={university.fieldsOfStudy?.join(', ')} />
         <TextField label="Inclusions (comma-separated)" name="inclusionLabels" defaultValue={university.inclusions?.map((i) => i.label).join(', ')} />
       </div>
 
-      <div className="grid grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         <TextField label="Board" name="board" defaultValue={university.board} />
         <TextField label="Grade" name="grade" defaultValue={university.grade} />
         <SelectField
@@ -232,7 +232,7 @@ export default function AdminUniversityForm({ university, onSaved, onCancel }: A
         <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-gray-400">
           From POC sheet import
         </p>
-        <div className="grid grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <TextField label="POC Name" name="pocName" defaultValue={university.detail?.poc?.name} />
           <TextField label="POC Address" name="pocAddress" defaultValue={university.detail?.poc?.address} />
           <TextField label="POC Email" name="pocEmail" defaultValue={university.detail?.poc?.email} />

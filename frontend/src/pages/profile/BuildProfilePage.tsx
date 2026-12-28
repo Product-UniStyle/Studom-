@@ -239,7 +239,7 @@ export default function BuildProfilePage() {
           <ProfileStepper current={step} />
         </div>
 
-        <div className="mt-10 rounded-2xl border border-gray-200 p-8">
+        <div className="mt-10 rounded-2xl border border-gray-200 p-5 sm:p-8">
           {step === 1 && (
             <PersonalInfoStep data={data} update={updatePersonal} />
           )}

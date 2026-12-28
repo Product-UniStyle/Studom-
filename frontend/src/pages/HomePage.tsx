@@ -35,12 +35,12 @@ export default function HomePage() {
   return (
     <PageShell>
       {/* Hero */}
-      <section className="mx-auto max-w-[1440px] px-[6.5rem] pb-10 pt-14">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] pb-10 pt-14">
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2">
           <div className="min-w-0 [container-type:inline-size]">
             <h1 className="font-script font-bold leading-[1.5] text-black">
-              <span className="block whitespace-nowrap text-[8.5cqw]">Find where you belong!</span>
-              <span className="mt-6 block whitespace-nowrap text-[5.65cqw]">Apply across UAE with confidence.</span>
+              <span className="block whitespace-nowrap text-[8.2cqw]">Find where you belong!</span>
+              <span className="mt-6 block whitespace-nowrap text-[5.45cqw]">Apply across UAE with confidence.</span>
             </h1>
           </div>
           <SafeImage
@@ -52,7 +52,7 @@ export default function HomePage() {
       </section>
 
       {/* Category cards */}
-      <section className="mx-auto max-w-[1440px] px-[6.5rem] pb-10">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] pb-10">
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3">
           {categories.map((cat) => (
             <Link
@@ -71,13 +71,13 @@ export default function HomePage() {
         </div>
       </section>
 
-      <p className="mx-auto whitespace-nowrap px-[6.5rem] pb-14 text-center font-script text-sm text-brand-blue">
+      <p className="mx-auto px-5 sm:px-8 xl:px-[6.5rem] pb-14 text-center font-script text-sm text-brand-blue">
         Of the students, by the students, for the students. All information
         has been obtained from open sources.
       </p>
 
       {/* CTA */}
-      <section className="mx-auto max-w-[1440px] px-[6.5rem] pb-16">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] pb-16">
         <SafeImage
           src="/studom-journey.jpeg"
           alt="Your Studom journey: discover Studom, explore universities, shortlist your choices, build your profile, and apply to universities."
@@ -112,7 +112,7 @@ export default function HomePage() {
       </section>
 
       {/* Happy Students */}
-      <section className="mx-auto max-w-[1440px] px-[6.5rem] pb-20">
+      <section className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] pb-20">
         <h2 className="mb-8 font-forum text-3xl font-medium uppercase text-gray-800">
           Happy Students!
         </h2>

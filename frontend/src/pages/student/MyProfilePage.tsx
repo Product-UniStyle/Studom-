@@ -115,7 +115,7 @@ export default function MyProfilePage() {
 
       <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-2">
         <div className="rounded-2xl border border-gray-200 p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-semibold uppercase text-black">Activities &amp; Achievements</h2>
             <button
               onClick={() => setEditingSection('activities')}
@@ -147,7 +147,7 @@ export default function MyProfilePage() {
         </div>
 
         <div className="rounded-2xl border border-gray-200 p-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex items-center justify-between gap-3">
             <h2 className="font-semibold uppercase text-black">Documents</h2>
             <button
               onClick={() => setEditingSection('documents')}
@@ -161,7 +161,7 @@ export default function MyProfilePage() {
           ) : (
             <ul className="space-y-2 text-sm">
               {documents.map((d) => (
-                <li key={d._id} className="flex items-center justify-between">
+                <li key={d._id} className="flex items-center justify-between gap-3">
                   <span className="flex items-center gap-2 text-gray-700">
                     <FileText className="h-4 w-4 text-gray-400" /> {d.name}
                   </span>
@@ -176,7 +176,7 @@ export default function MyProfilePage() {
       </div>
 
       <div className="mt-6 rounded-2xl border border-gray-200 p-6">
-        <div className="mb-4 flex items-center justify-between">
+        <div className="mb-4 flex items-center justify-between gap-3">
           <h2 className="font-semibold uppercase text-black">Account &amp; Preferences</h2>
           <button
             onClick={() => setEditingSection('preferences')}
@@ -267,7 +267,7 @@ function Section({
 }) {
   return (
     <div className="mt-6 rounded-2xl border border-gray-200 p-6">
-      <div className="mb-4 flex items-center justify-between">
+      <div className="mb-4 flex items-center justify-between gap-3">
         <h2 className="font-semibold uppercase text-black">{title}</h2>
         <button
           onClick={onEdit}

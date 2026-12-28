@@ -11,10 +11,10 @@ export default function EssayQuestionsPage() {
 
   return (
     <PageShell hideFooter>
-      <div className="mx-auto max-w-4xl px-[6.5rem] py-10">
-        <div className="flex items-start justify-between">
+      <div className="mx-auto max-w-4xl px-5 sm:px-8 lg:px-[6.5rem] py-10">
+        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row">
           <div>
-            <h1 className="font-script text-center text-3xl uppercase text-brand-blue">
+            <h1 className="font-script text-2xl uppercase sm:text-3xl text-brand-blue">
               Additional Essay Questions
             </h1>
             <p className="mt-2 text-sm text-gray-500">
@@ -27,7 +27,7 @@ export default function EssayQuestionsPage() {
           </span>
         </div>
 
-        <div className="mt-8 space-y-8 rounded-2xl border border-gray-200 p-8">
+        <div className="mt-8 space-y-8 rounded-2xl border border-gray-200 p-5 sm:p-8">
           {essaysLoading ? (
             <p className="text-sm text-gray-400">Loading essay questions...</p>
           ) : essays.length === 0 ? (
@@ -64,7 +64,7 @@ export default function EssayQuestionsPage() {
             </span>
           </div>
           {profileCompleted ? (
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <CheckCircle2 className="h-6 w-6 shrink-0 text-green-500" />
                 <div>
@@ -85,7 +85,7 @@ export default function EssayQuestionsPage() {
               </Link>
             </div>
           ) : (
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-4">
               <div className="flex items-center gap-3">
                 <XCircle className="h-6 w-6 shrink-0 text-red-500" />
                 <div className="text-sm text-gray-600">
@@ -104,7 +104,7 @@ export default function EssayQuestionsPage() {
           )}
         </div>
 
-        <div className="mt-8 flex items-center justify-between">
+        <div className="mt-8 flex items-center justify-between gap-3">
           <button
             onClick={() => navigate('/apply/select')}
             className="rounded-full border border-gray-300 px-6 py-2.5 text-sm font-medium text-black hover:bg-gray-50"

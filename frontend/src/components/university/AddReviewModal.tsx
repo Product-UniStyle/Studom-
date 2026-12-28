@@ -87,13 +87,13 @@ export default function AddReviewModal({ universityId, universityName, placeName
   return (
     <Modal centerTitle title="Add Your Review" onClose={onClose}>
       <form onSubmit={handleSubmit} className="space-y-4">
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <TextField
             label="Name"
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="col-span-2"
+            className="sm:col-span-2"
           />
           <TextField
             label="Year of Passing"

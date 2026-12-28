@@ -95,7 +95,7 @@ export default function AdminUsersTab() {
 
   return (
     <div>
-      <div className="flex items-center justify-between rounded-2xl border border-gray-100 bg-white p-6 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-5 shadow-sm sm:p-6">
         <h2 className="text-lg font-semibold text-black">STAFF USERS</h2>
         <button
           onClick={() => setFormOpen(true)}
@@ -108,7 +108,7 @@ export default function AdminUsersTab() {
       {error && <p className="mt-4 text-sm text-red-600">{error}</p>}
 
       <div className="mt-6 overflow-x-auto rounded-2xl border border-gray-100 bg-white">
-        <table className="w-full text-left text-sm">
+        <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-gray-100 text-gray-500">
               <th className="p-4 font-medium">Email</th>
@@ -182,7 +182,7 @@ export default function AdminUsersTab() {
             </div>
           ) : (
             <form onSubmit={handleCreate} className="space-y-4">
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <TextField label="First Name" name="firstName" />
                 <TextField label="Last Name" name="lastName" />
               </div>

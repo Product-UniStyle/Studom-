@@ -134,7 +134,7 @@ export default function AdminImportModal({ title, description, importFn, onClose
 
       {report && (
         <div className="mt-6 space-y-4">
-          <div className="grid grid-cols-4 gap-3 text-center">
+          <div className="grid grid-cols-2 gap-3 text-center sm:grid-cols-4">
             <div className="rounded-lg bg-gray-50 py-3">
               <div className="text-xl font-semibold text-black">{report.totalRows}</div>
               <div className="text-xs text-gray-500">Total rows</div>
