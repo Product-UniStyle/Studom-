@@ -100,7 +100,7 @@ export default function MyApplicationsPage() {
     <DashboardLayout navItems={studentNav} userName={student.fullName} userRole="Student">
       <h1 className="text-2xl font-bold uppercase text-black">My Applications</h1>
       <p className="mt-1 text-sm text-gray-500">
-        Track and manage all your university applications in one place.
+        Track and manage all your applications in one place.
       </p>
 
       <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4">
@@ -116,7 +116,7 @@ export default function MyApplicationsPage() {
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search universities"
+            placeholder="Search universities and colleges"
             className="w-full rounded-full border border-gray-200 py-2.5 pl-9 pr-4 text-sm focus:border-brand-blue focus:outline-none"
           />
         </div>
@@ -128,7 +128,7 @@ export default function MyApplicationsPage() {
 
       {filtered.length === 0 ? (
         <p className="mt-10 text-center text-gray-400">
-          {applications.length === 0 ? "You haven't applied to any universities yet." : 'No applications match your search.'}
+          {applications.length === 0 ? "You haven't applied anywhere yet." : 'No applications match your search.'}
         </p>
       ) : (
         <div className="mt-6 divide-y divide-gray-100 rounded-2xl border border-gray-200">

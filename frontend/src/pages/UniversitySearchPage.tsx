@@ -5,15 +5,17 @@ import PageShell from '../components/layout/PageShell'
 import SafeImage from '../components/ui/SafeImage'
 import Pagination from '../components/ui/Pagination'
 import FilterDropdown from '../components/ui/FilterDropdown'
-import { getPublicUniversityFacets, listPublicUniversities } from '../lib/publicApi'
+import { getPublicUniversityFacets, listPublicUniversities, UNIVERSITY_AND_COLLEGE } from '../lib/publicApi'
 import { getStudentToken } from '../lib/studentApi'
 import { getFavoriteIds, setFavoriteIds } from '../lib/favorites'
 import type { PublicUniversityListItem, RankingFilter } from '../lib/publicApi'
 import {
   ADDITIONAL_FILTER_NARRATIVES,
+  COLLEGE_FILTER_NARRATIVES,
   SCHOOL_FILTER_NARRATIVES,
   TUITION_FILTER_NARRATIVES,
 } from '../data/additionalFilterNarratives'
+import { getPlaceNames, toTitleCase } from '../lib/placeNames'
 import { useTypedNarrative, renderTypedSegments } from '../lib/useTypedNarrative'
 
 // Each filter's name on the page, and the ranking the server uses for it.
@@ -39,6 +41,7 @@ const RANKINGS_BY_TYPE: Record<string, Record<string, RankingFilter>> = {
 const NARRATIVES_BY_TYPE: Record<string, typeof ADDITIONAL_FILTER_NARRATIVES> = {
   School: SCHOOL_FILTER_NARRATIVES,
   Tuition: TUITION_FILTER_NARRATIVES,
+  College: COLLEGE_FILTER_NARRATIVES,
 }
 
 /** The place's real value for the chosen filter, shown next to its label. */
@@ -79,13 +82,6 @@ const TYPE_PARAM_MAP: Record<string, string> = {
   colleges: 'College',
 }
 
-const TYPE_LABELS: Record<string, string> = {
-  School: 'Schools',
-  University: 'Universities',
-  Tuition: 'Tuition Centres',
-  College: 'Colleges',
-}
-
 const PAGE_SIZE = 20
 const NARRATIVE_PLAYED_KEY = 'studom.searchNarrativePlayed'
 
@@ -96,10 +92,14 @@ export default function UniversitySearchPage() {
 
   const isSchool = type === 'School'
   const isTuition = type === 'Tuition'
+  const placesName = getPlaceNames(type).many
+  // The universities page also shows colleges. Both are scored the same way.
+  const searchedTypes = type === 'University' ? UNIVERSITY_AND_COLLEGE : type || undefined
 
   const country = searchParams.get('country') || ''
   const location = searchParams.get('location') || ''
-  const field = searchParams.get('field') || 'All'
+  // Tuition centres have no field of study, so an old link's value is ignored.
+  const field = (!isTuition && searchParams.get('field')) || 'All'
   const mode = searchParams.get('mode') || 'All'
   const rankings = RANKINGS_BY_TYPE[type]
   const additionalParam = searchParams.get('additional') || 'All'
@@ -156,7 +156,7 @@ export default function UniversitySearchPage() {
 
   useEffect(() => {
     setFacetsLoading(true)
-    getPublicUniversityFacets({ type: type || undefined })
+    getPublicUniversityFacets({ type: searchedTypes })
       .then((res) => {
         setCountries(res.countries)
         setFields(res.fieldsOfStudy)
@@ -182,7 +182,7 @@ export default function UniversitySearchPage() {
   useEffect(() => {
     let cancelled = false
     setCitiesLoading(true)
-    getPublicUniversityFacets({ type: type || undefined, country: country || undefined })
+    getPublicUniversityFacets({ type: searchedTypes, country: country || undefined })
       .then((res) => {
         if (!cancelled) setCities(res.cities)
       })
@@ -193,7 +193,7 @@ export default function UniversitySearchPage() {
     return () => {
       cancelled = true
     }
-  }, [type, country])
+  }, [searchedTypes, country])
 
   useEffect(() => {
     if (!applied || !country || !location) return
@@ -202,7 +202,7 @@ export default function UniversitySearchPage() {
     setError(null)
     listPublicUniversities({
       search: query || undefined,
-      type: type || undefined,
+      type: searchedTypes,
       country: country || undefined,
       city: location || undefined,
       fieldOfStudy: !isSchool && field !== 'All' ? field : undefined,
@@ -219,7 +219,7 @@ export default function UniversitySearchPage() {
       })
       .catch((err) => {
         if (cancelled) return
-        setError(err instanceof Error ? err.message : 'Failed to load universities')
+        setError(err instanceof Error ? err.message : 'Failed to load results')
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -227,12 +227,12 @@ export default function UniversitySearchPage() {
     return () => {
       cancelled = true
     }
-  }, [applied, query, type, isSchool, isTuition, country, location, field, mode, ranking, page])
+  }, [applied, query, searchedTypes, isSchool, isTuition, country, location, field, mode, ranking, page])
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
   const headingPrefix = useMemo(() => {
-    if (type) return `Top ${TYPE_LABELS[type] || type} in `
+    if (type) return `Top ${toTitleCase(getPlaceNames(type).many)} in `
     if (field !== 'All') {
       return isSchool ? `Top schools for ${field} in ` : `Top Universities for ${field} in `
     }
@@ -307,16 +307,18 @@ export default function UniversitySearchPage() {
               updateParams({ location: v }, { resetPage: true })
             }}
           />
-          <FilterDropdown
-            label={isSchool ? 'GRADES' : 'FIELD OF STUDY'}
-            value={field}
-            placeholder={isSchool ? 'Select grade' : 'Select field of study'}
-            loading={facetsLoading}
-            options={['All', ...(isSchool ? grades : fields)]}
-            onChange={(v) => {
-              updateParams({ field: v === 'All' ? undefined : v }, { resetPage: true })
-            }}
-          />
+          {!isTuition && (
+            <FilterDropdown
+              label={isSchool ? 'GRADES' : 'FIELD OF STUDY'}
+              value={field}
+              placeholder={isSchool ? 'Select grade' : 'Select field of study'}
+              loading={facetsLoading}
+              options={['All', ...(isSchool ? grades : fields)]}
+              onChange={(v) => {
+                updateParams({ field: v === 'All' ? undefined : v }, { resetPage: true })
+              }}
+            />
+          )}
           {isTuition && (
             <FilterDropdown
               label="MODE"
@@ -375,7 +377,7 @@ export default function UniversitySearchPage() {
                   onChange={(e) => {
                     updateParams({ q: e.target.value }, { resetPage: true })
                   }}
-                  placeholder="Search universities..."
+                  placeholder={`Search ${placesName}...`}
                   className="w-full rounded-full border border-gray-200 py-2.5 pl-9 pr-4 text-sm focus:border-brand-blue focus:outline-none"
                 />
               </div>
@@ -478,7 +480,7 @@ export default function UniversitySearchPage() {
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-bold text-black">Login required</h2>
-            <p className="mt-2 text-sm text-gray-500">Please log in to add universities to your favourites.</p>
+            <p className="mt-2 text-sm text-gray-500">Please log in to add {placesName} to your favourites.</p>
             <div className="mt-5 flex justify-end gap-3">
               <button
                 type="button"

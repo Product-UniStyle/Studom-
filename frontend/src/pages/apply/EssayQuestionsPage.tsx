@@ -19,7 +19,7 @@ export default function EssayQuestionsPage() {
             </h1>
             <p className="mt-2 text-sm text-gray-500">
               Answer the questions below. Each response will only be shared
-              with the universities listed next to the question.
+              with the universities and colleges listed next to the question.
             </p>
           </div>
           <span className="whitespace-nowrap rounded-full bg-blue-50 px-3 py-1.5 text-sm font-medium text-brand-blue">
@@ -32,7 +32,7 @@ export default function EssayQuestionsPage() {
             <p className="text-sm text-gray-400">Loading essay questions...</p>
           ) : essays.length === 0 ? (
             <p className="text-sm text-gray-400">
-              None of your selected universities require additional essay questions.
+              None of your selected universities or colleges require additional essay questions.
             </p>
           ) : (
             essays.map((q) => (
@@ -73,7 +73,7 @@ export default function EssayQuestionsPage() {
                   </div>
                   <div className="text-sm text-gray-500">
                     Your student profile is ready to be shared with selected
-                    universities.
+                    universities and colleges.
                   </div>
                 </div>
               </div>

@@ -121,3 +121,21 @@ export const TUITION_FILTER_NARRATIVES: Record<string, AdditionalFilterNarrative
     'Google Ratings, Student Reviews and overall institute reputation'
   ),
 }
+
+const toCollegeText = (segments: NarrativeSegment[]): NarrativeSegment[] =>
+  segments.map((segment) => ({
+    ...segment,
+    text: segment.text.replace(/universities/g, 'colleges').replace(/university/g, 'college'),
+  }))
+
+// Colleges use the university text, with the word changed.
+export const COLLEGE_FILTER_NARRATIVES: Record<string, AdditionalFilterNarrative> = Object.fromEntries(
+  Object.entries(ADDITIONAL_FILTER_NARRATIVES).map(([filter, narrative]) => [
+    filter,
+    {
+      intro: toCollegeText(narrative.intro),
+      powered: toCollegeText(narrative.powered),
+      cta: toCollegeText(narrative.cta),
+    },
+  ])
+)

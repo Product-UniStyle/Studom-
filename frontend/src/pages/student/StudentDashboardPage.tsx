@@ -59,7 +59,7 @@ export default function StudentDashboardPage() {
       </p>
 
       <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-        <StatCard icon={Landmark} value={String(stats.applicationsCount)} label="Universities Applied" />
+        <StatCard icon={Landmark} value={String(stats.applicationsCount)} label="Applications Sent" />
         <StatCard icon={ClipboardCheck} value={String(tasks.length)} label="Tasks Pending" />
         <StatCard icon={UserCircle2} value={`${stats.profileCompletion}%`} label="Profile Completion" />
       </div>
@@ -69,7 +69,7 @@ export default function StudentDashboardPage() {
           <h2 className="mb-4 font-semibold uppercase text-black">My Applications</h2>
           {applications.length === 0 ? (
             <p className="py-6 text-center text-sm text-gray-400">
-              You haven't applied to any universities yet.
+              You haven't applied anywhere yet.
             </p>
           ) : (
             <div className="divide-y divide-gray-100">

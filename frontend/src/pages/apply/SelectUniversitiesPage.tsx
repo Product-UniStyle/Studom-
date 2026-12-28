@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import PageShell from '../../components/layout/PageShell'
 import Pagination from '../../components/ui/Pagination'
 import FilterDropdown from '../../components/ui/FilterDropdown'
-import { getPublicUniversityFacets, listPublicUniversities } from '../../lib/publicApi'
+import { getPublicUniversityFacets, listPublicUniversities, UNIVERSITY_AND_COLLEGE } from '../../lib/publicApi'
 import type { PublicUniversityListItem } from '../../lib/publicApi'
 import { useApplyFlow } from '../../context/ApplyFlowContext'
 
@@ -29,7 +29,7 @@ export default function SelectUniversitiesPage() {
   const navigate = useNavigate()
 
   useEffect(() => {
-    getPublicUniversityFacets({ type: 'University' })
+    getPublicUniversityFacets({ type: UNIVERSITY_AND_COLLEGE })
       .then((res) => {
         setCountries(res.countries)
         setFields(res.fieldsOfStudy)
@@ -38,7 +38,7 @@ export default function SelectUniversitiesPage() {
   }, [])
 
   useEffect(() => {
-    getPublicUniversityFacets({ type: 'University', country: country || undefined })
+    getPublicUniversityFacets({ type: UNIVERSITY_AND_COLLEGE, country: country || undefined })
       .then((res) => setCities(res.cities))
       .catch(() => {})
   }, [country])
@@ -50,7 +50,7 @@ export default function SelectUniversitiesPage() {
     setError(null)
     const t = setTimeout(() => {
       listPublicUniversities({
-        type: 'University',
+        type: UNIVERSITY_AND_COLLEGE,
         search: query || undefined,
         country: country || undefined,
         city: location !== ALL_LOCATIONS ? location : undefined,
@@ -65,7 +65,7 @@ export default function SelectUniversitiesPage() {
         })
         .catch((err) => {
           if (cancelled) return
-          setError(err instanceof Error ? err.message : 'Failed to load universities')
+          setError(err instanceof Error ? err.message : 'Failed to load results')
         })
         .finally(() => {
           if (!cancelled) setLoading(false)
@@ -118,21 +118,21 @@ export default function SelectUniversitiesPage() {
 
         <div className="mt-8">
           <h1 className="font-script text-3xl text-brand-blue">
-            Apply to Universities
+            Apply to Universities and Colleges
           </h1>
           <p className="mt-1 text-sm text-gray-500">
-            Select the universities you want to apply to using your saved
+            Select the universities and colleges you want to apply to using your saved
             profile.
           </p>
         </div>
 
         <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative w-full sm:w-72">
+          <div className="relative w-full sm:w-80">
             <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
             <input
               value={query}
               onChange={(e) => updateFilters({ query: e.target.value })}
-              placeholder="Search universities..."
+              placeholder="Search universities and colleges..."
               className="w-full rounded-full border border-gray-200 py-2.5 pl-9 pr-4 text-sm focus:border-brand-blue focus:outline-none"
             />
           </div>
@@ -155,13 +155,13 @@ export default function SelectUniversitiesPage() {
         {!applied ? (
           <div className="mt-10 flex min-h-[400px] items-center justify-center">
             <p className="text-center text-gray-400">
-              Choose a country and click search to see universities.
+              Choose a country and click search to see universities and colleges.
             </p>
           </div>
         ) : loading ? (
           <p className="mt-10 text-center text-gray-400">Loading...</p>
         ) : items.length === 0 ? (
-          <p className="mt-10 text-center text-gray-400">No universities found.</p>
+          <p className="mt-10 text-center text-gray-400">No universities or colleges found.</p>
         ) : (
           <div className="mt-6 divide-y divide-gray-100 rounded-2xl border border-gray-100">
             {items.map((u) => {
@@ -213,7 +213,7 @@ export default function SelectUniversitiesPage() {
         {applied && (
           <div className="mt-8">
             <span className="text-sm text-gray-500">
-              {total} universities available
+              {total} universities and colleges available
             </span>
           </div>
         )}

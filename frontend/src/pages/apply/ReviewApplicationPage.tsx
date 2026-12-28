@@ -77,7 +77,7 @@ export default function ReviewApplicationPage() {
         <div className="mt-6 rounded-2xl border border-gray-200 p-6">
           <div className="mb-4 flex items-center justify-between">
             <div className="font-semibold text-black">
-              SELECTED UNIVERSITIES
+              SELECTED UNIVERSITIES AND COLLEGES
             </div>
             <button
               onClick={() => navigate('/apply/select')}
@@ -87,7 +87,7 @@ export default function ReviewApplicationPage() {
             </button>
           </div>
           {selectedUniversities.length === 0 ? (
-            <p className="text-sm text-gray-400">No universities selected yet.</p>
+            <p className="text-sm text-gray-400">Nothing selected yet.</p>
           ) : (
             <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
               {selectedUniversities.map((u) => (
@@ -187,15 +187,15 @@ export default function ReviewApplicationPage() {
             SUBMISSION SUMMARY
           </div>
           <div className="flex flex-wrap items-center gap-4 text-sm text-gray-600">
-            <span>{selectedUniversities.length} universities selected</span>
+            <span>{selectedUniversities.length} selected</span>
             <span className="text-gray-300">|</span>
             <span>{essays.length} additional essay responses completed</span>
             <span className="text-gray-300">|</span>
             <span>Profile {stats.profileCompletion}% complete</span>
           </div>
           <div className="mt-4 rounded-lg bg-blue-50 px-4 py-3 text-sm text-brand-blue">
-            Only the essay responses required by each university will be
-            shared with that university.
+            Only the essay responses required by each university or college will be
+            shared with it.
           </div>
         </div>
 

@@ -147,6 +147,11 @@ const LABELS: Record<Exclude<RankingFilter, 'scholarships'>, [string, string, st
   ratingsReviews: ['Top Rated', 'Highly Rated', 'Well Rated', 'Moderately Rated', 'Low Rated'],
 };
 
+/** True for University and College, whose scores can be compared. */
+export function haveSameFormulas(types: UniversityType[]): boolean {
+  return types.every((type) => FORMULAS[type] === FORMULAS[types[0]]);
+}
+
 export function isRankingFilter(type: UniversityType, value: string): value is RankingFilter {
   return Object.hasOwn(FORMULAS[type], value);
 }

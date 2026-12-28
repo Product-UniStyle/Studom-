@@ -69,14 +69,14 @@ export default function FavoritesPage() {
     <DashboardLayout navItems={studentNav} userName={student.fullName} userRole="Student">
       <h1 className="text-2xl font-bold uppercase text-black">Favorites</h1>
       <p className="mt-1 text-sm text-gray-500">
-        Universities you've saved for later.
+        Places you've saved for later.
       </p>
 
       {error && <p className="mt-6 text-sm text-red-600">{error}</p>}
 
       {universities.length === 0 ? (
         <div className="mt-10 text-center text-gray-400">
-          <p>You haven't favorited any universities yet.</p>
+          <p>You haven't saved any favourites yet.</p>
           <Link to="/search?type=universities" className="mt-2 inline-block text-sm font-medium text-brand-blue hover:underline">
             Browse universities →
           </Link>

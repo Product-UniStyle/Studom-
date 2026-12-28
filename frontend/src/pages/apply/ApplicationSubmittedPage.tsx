@@ -32,7 +32,7 @@ const NEXT_STEPS = [
   {
     icon: Mail,
     title: 'Application Under Review',
-    text: 'Your application has been sent to the selected universities. They will review your profile and essays.',
+    text: 'Your application has been sent to the universities and colleges you selected. They will review your profile and essays.',
   },
   {
     icon: Bell,
@@ -41,8 +41,8 @@ const NEXT_STEPS = [
   },
   {
     icon: MessageSquare,
-    title: 'University Response',
-    text: 'Universities may reach out for additional information or to schedule interviews.',
+    title: 'Their Response',
+    text: 'Universities and colleges may reach out for additional information or to schedule interviews.',
   },
   {
     icon: ClipboardCheck,
@@ -199,7 +199,7 @@ export default function ApplicationSubmittedPage() {
               <SummaryRow label="Date of Submission" value={fmtDate(latestSubmission.appliedOn)} />
             )}
             <SummaryRow
-              label="Universities Applied"
+              label="Applications Sent"
               value={String(submittedApplications.length)}
             />
             <SummaryRow label="Essay Responses" value={String(essays.length)} />
@@ -216,7 +216,7 @@ export default function ApplicationSubmittedPage() {
 
           <div className="rounded-2xl border border-gray-200 p-6">
             <div className="mb-4 font-semibold uppercase text-black">
-              Universities Applied To
+              Applied To
             </div>
             {submittedApplications.length === 0 ? (
               <p className="text-sm text-gray-400">No applications found for this submission.</p>
@@ -301,7 +301,7 @@ export default function ApplicationSubmittedPage() {
 
           {applications.length === 0 ? (
             <p className="py-10 text-center text-gray-400">
-              You haven't applied to any universities yet.
+              You haven't applied anywhere yet.
             </p>
           ) : (
             <div className="divide-y divide-gray-100 rounded-2xl border border-gray-200">

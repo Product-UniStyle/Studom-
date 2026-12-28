@@ -8,10 +8,12 @@ import { getStudentMe, submitReview } from '../../lib/studentApi'
 interface AddReviewModalProps {
   universityId: string
   universityName: string
+  /** For example "school" or "tuition centre". */
+  placeName: string
   onClose: () => void
 }
 
-export default function AddReviewModal({ universityId, universityName, onClose }: AddReviewModalProps) {
+export default function AddReviewModal({ universityId, universityName, placeName, onClose }: AddReviewModalProps) {
   const [rating, setRating] = useState(0)
   const [hoverRating, setHoverRating] = useState(0)
   const [text, setText] = useState('')
@@ -104,7 +106,7 @@ export default function AddReviewModal({ universityId, universityName, onClose }
             required
             value={idNumber}
             onChange={(e) => setIdNumber(e.target.value)}
-            hint="Your student/enrollment ID at this university"
+            hint={`Your student/enrollment ID at this ${placeName}`}
           />
         </div>
 

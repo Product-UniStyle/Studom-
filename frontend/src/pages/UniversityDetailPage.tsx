@@ -30,12 +30,13 @@ import type {
 import { getStudentToken, getStudentMe } from '../lib/studentApi'
 import type { StudentProfile } from '../lib/studentApi'
 import { DIAL_CODE_OPTIONS } from '../data/countryCodes'
+import { getPlaceNames, toTitleCase } from '../lib/placeNames'
 
-const CONNECT_REASONS = [
+const getConnectReasons = (placeTitle: string) => [
   'General Enquiry',
-  'University Admissions',
+  `${placeTitle} Admissions`,
   'Application Support',
-  'University Partnership',
+  `${placeTitle} Partnership`,
   'Business Collaboration',
   'Technical Support',
   'Feedback & Suggestions',
@@ -69,7 +70,7 @@ export default function UniversityDetailPage() {
       })
       .catch((err) => {
         if (cancelled) return
-        setError(err instanceof Error ? err.message : 'University not found')
+        setError(err instanceof Error ? err.message : 'Page not found')
       })
       .finally(() => {
         if (!cancelled) setLoading(false)
@@ -125,12 +126,16 @@ export default function UniversityDetailPage() {
     return (
       <PageShell>
         <div className="py-32 text-center text-gray-400">
-          {error || 'University not found'}
+          {error || 'Page not found'}
         </div>
       </PageShell>
     )
   }
 
+  const placeName = getPlaceNames(uni.type).one
+  const isSchool = uni.type === 'School'
+  // Only universities have a QS rank, and only schools have a performance rating.
+  const hasRating = isSchool || uni.type === 'University'
   const gallery = uni.detail?.gallery || []
   const about = uni.detail?.about || []
   const website = uni.detail?.website
@@ -148,7 +153,7 @@ export default function UniversityDetailPage() {
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-8">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-8">
         {/* Gallery */}
         {gallery.length > 0 && (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -198,7 +203,7 @@ export default function UniversityDetailPage() {
             </div>
             <div className="mt-10 flex items-center justify-between border-b border-brand-blue pb-2">
               <h2 className="text-lg font-bold tracking-wide text-brand-blue">
-                ABOUT UNIVERSITY
+                ABOUT {placeName.toUpperCase()}
               </h2>
               <div className="relative flex items-center gap-1 text-sm text-brand-blue">
                 <button
@@ -228,8 +233,8 @@ export default function UniversityDetailPage() {
                       </button>
                     </div>
                     <p className="mt-2 text-xs leading-relaxed text-gray-300">
-                      A Contributor needs to keep the university's Studom page up to date by checking and updating
-                      university information, and uploading the latest news, blogs and events so students always see
+                      A Contributor needs to keep the {placeName}'s Studom page up to date by checking and updating
+                      {placeName} information, and uploading the latest news, blogs and events so students always see
                       accurate and current information.
                     </p>
                   </div>
@@ -238,21 +243,29 @@ export default function UniversityDetailPage() {
             </div>
           </div>
           <div className="w-full rounded-xl border border-gray-100 p-6 shadow-sm lg:mb-2 lg:w-[calc((100%_-_5rem)/3)] lg:shrink-0">
-            <div className="flex items-center gap-6">
-              <div className="flex items-center gap-3">
-                <Award className="h-6 w-6 text-brand-blue" />
-                <div>
-                  <div className="text-xs text-gray-500">QS RANKING</div>
-                  <div className="text-lg font-bold text-brand-blue">
-                    {uni.qsRank ?? 'N/A'}
+            <div className="flex items-center gap-2 2xl:gap-6">
+              {hasRating && (
+                <>
+                  <div className="flex items-center gap-2 2xl:gap-3">
+                    <Award className="h-6 w-6 shrink-0 text-brand-blue" />
+                    <div>
+                      <div className="text-xs text-gray-500">
+                        {isSchool ? 'PERFORMANCE' : 'QS RANKING'}
+                      </div>
+                      <div className="text-lg font-bold text-brand-blue">
+                        {(isSchool ? uni.performance : uni.qsRank) || 'N/A'}
+                      </div>
+                    </div>
                   </div>
-                </div>
-              </div>
-              <div className="h-10 w-px shrink-0 bg-gray-200" />
-              <div className="flex items-center gap-3">
-                <Landmark className="h-6 w-6 text-brand-blue" />
+                  <div className="h-10 w-px shrink-0 bg-gray-200" />
+                </>
+              )}
+              <div className="flex items-center gap-2 2xl:gap-3">
+                <Landmark className="h-6 w-6 shrink-0 text-brand-blue" />
                 <div>
-                  <div className="text-xs text-gray-500">UNIVERSITY ORIGIN</div>
+                  <div className="text-xs text-gray-500">
+                    {placeName.toUpperCase()} ORIGIN
+                  </div>
                   <div className="text-lg font-bold text-brand-blue">{uni.origin || '-'}</div>
                 </div>
               </div>
@@ -296,7 +309,7 @@ export default function UniversityDetailPage() {
               </h2>
               <p className="mb-4 text-base text-gray-500">
                 Have questions or need more information? Reach out to the
-                university team directly.
+                {placeName} team directly.
               </p>
               <TextField label="Full Name" placeholder="" labelClassName="text-gray-400" />
               <TextField
@@ -320,7 +333,7 @@ export default function UniversityDetailPage() {
               </div>
               <FloatingSelectField
                 label="Reason to Connect"
-                options={CONNECT_REASONS}
+                options={getConnectReasons(toTitleCase(placeName))}
                 className="mt-4"
               />
               <button className="mt-4 w-full rounded-lg bg-brand-blue py-3 text-base font-semibold text-white hover:bg-brand-blue/90">
@@ -484,6 +497,7 @@ export default function UniversityDetailPage() {
         <ContributorModal
           universityId={uni._id}
           universityName={uni.name}
+          placeName={placeName}
           onClose={() => setShowContributorModal(false)}
         />
       )}
@@ -492,6 +506,7 @@ export default function UniversityDetailPage() {
         <AddReviewModal
           universityId={uni._id}
           universityName={uni.name}
+          placeName={placeName}
           onClose={() => setShowReviewModal(false)}
         />
       )}

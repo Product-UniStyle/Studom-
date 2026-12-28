@@ -3,7 +3,7 @@ import University, { UNIVERSITY_TYPE_VALUES, type UniversityType } from '../mode
 import Review from '../models/Review';
 import { escapeRegex } from '../lib/inclusions';
 import { bySlugOrId } from '../lib/slugify';
-import { calculateScore, getLabel, isRankingFilter, type RankingFilter } from '../lib/ranking';
+import { calculateScore, getLabel, isRankingFilter, haveSameFormulas, type RankingFilter } from '../lib/ranking';
 
 const router = Router();
 
@@ -16,6 +16,13 @@ const DETAIL_FIELDS =
   'slug name city country area type image logo origin course qsRank uaeRank uaeScore overallScore ' +
   'latitude longitude googleMapLink costOfLiving studentPopulation aggregateRating aggregateReviewCount ' +
   'fieldsOfStudy board grade subjects performance locality mode detail inclusions essayQuestions';
+
+/** Reads "University" or "University,College". Unknown types are ignored. */
+function parseTypes(value: unknown): UniversityType[] {
+  if (typeof value !== 'string') return [];
+  const names = value.split(',').map((name) => name.trim());
+  return UNIVERSITY_TYPE_VALUES.filter((type) => names.includes(type));
+}
 
 /**
  * One page of places ordered by score, best first. Equal scores are ordered by
@@ -64,7 +71,7 @@ async function findRankedPage(
 
 router.get('/', async (req, res) => {
   const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
-  const type = typeof req.query.type === 'string' ? req.query.type.trim() : '';
+  const types = parseTypes(req.query.type);
   const city = typeof req.query.city === 'string' ? req.query.city.trim() : '';
   const country = typeof req.query.country === 'string' ? req.query.country.trim() : '';
   const fieldOfStudy = typeof req.query.fieldOfStudy === 'string' ? req.query.fieldOfStudy.trim() : '';
@@ -76,16 +83,20 @@ router.get('/', async (req, res) => {
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 8));
 
   const filter: Record<string, unknown> = {};
-  if (type && (UNIVERSITY_TYPE_VALUES as string[]).includes(type)) filter.type = type;
+  if (types.length > 0) filter.type = { $in: types };
   if (city) filter.city = new RegExp(`^${escapeRegex(city)}$`, 'i');
   if (country) filter.country = new RegExp(`^${escapeRegex(country)}$`, 'i');
   if (fieldOfStudy) filter.fieldsOfStudy = new RegExp(`^${escapeRegex(fieldOfStudy)}$`, 'i');
   if (grade) filter.grade = new RegExp(`^${escapeRegex(grade)}$`, 'i');
   if (mode) filter.mode = new RegExp(`^${escapeRegex(mode)}$`, 'i');
 
-  // Scores of different types cannot be compared, so ranking needs a type.
-  if (ranking && filter.type) {
-    const placeType = filter.type as UniversityType;
+  // Scores can only be compared between types with the same formulas, so
+  // ranking needs a type, and several types must share theirs.
+  if (ranking && types.length > 0) {
+    const placeType = types[0];
+    if (!haveSameFormulas(types)) {
+      return res.status(400).json({ error: 'These types cannot be ranked together' });
+    }
     if (!isRankingFilter(placeType, ranking)) {
       return res.status(400).json({ error: `"${ranking}" is not a ranking for ${placeType}` });
     }
@@ -124,11 +135,11 @@ router.get('/', async (req, res) => {
 });
 
 router.get('/facets', async (req, res) => {
-  const type = typeof req.query.type === 'string' ? req.query.type.trim() : '';
+  const types = parseTypes(req.query.type);
   const country = typeof req.query.country === 'string' ? req.query.country.trim() : '';
 
   const baseFilter: Record<string, unknown> = {};
-  if (type && (UNIVERSITY_TYPE_VALUES as string[]).includes(type)) baseFilter.type = type;
+  if (types.length > 0) baseFilter.type = { $in: types };
 
   const cityFilter = { ...baseFilter };
   if (country) cityFilter.country = new RegExp(`^${escapeRegex(country)}$`, 'i');

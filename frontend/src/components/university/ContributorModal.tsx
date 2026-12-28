@@ -5,6 +5,7 @@ import TextField from '../form/TextField'
 import FloatingSelectField from '../form/FloatingSelectField'
 import TextArea from '../form/TextArea'
 import { submitContributorApplication } from '../../lib/publicApi'
+import { toTitleCase } from '../../lib/placeNames'
 
 const YEAR_OPTIONS = ['Year 1', 'Year 2', 'Year 3', 'Year 4', 'Postgraduate']
 const MAX_PROOF_SIZE = 4 * 1024 * 1024
@@ -12,10 +13,12 @@ const MAX_PROOF_SIZE = 4 * 1024 * 1024
 interface ContributorModalProps {
   universityId: string
   universityName: string
+  /** For example "school" or "tuition centre". */
+  placeName: string
   onClose: () => void
 }
 
-export default function ContributorModal({ universityId, universityName, onClose }: ContributorModalProps) {
+export default function ContributorModal({ universityId, universityName, placeName, onClose }: ContributorModalProps) {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [submitted, setSubmitted] = useState(false)
@@ -60,17 +63,17 @@ export default function ContributorModal({ universityId, universityName, onClose
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <TextField label="Full Name" name="name" required labelClassName="text-gray-400" />
             <TextField
-              label="Official University Email"
+              label={`Official ${toTitleCase(placeName)} Email`}
               name="email"
               type="email"
               required
               labelClassName="text-gray-400"
-              placeholder="name@university.edu"
+              placeholder={`name@${placeName.replace(' ', '')}.edu`}
             />
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            <TextField label="University" value={universityName} disabled labelClassName="text-gray-400" />
+            <TextField label={toTitleCase(placeName)} value={universityName} disabled labelClassName="text-gray-400" />
             <TextField
               label="Course / Programme"
               name="courseOfStudy"
@@ -102,7 +105,7 @@ export default function ContributorModal({ universityId, universityName, onClose
 
           <div>
             <label className="mb-1.5 block text-sm font-medium text-gray-400">
-              Proof of university association
+              Proof of {placeName} association
             </label>
             <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-dashed border-gray-200 px-4 py-2.5 text-center text-sm text-gray-500 hover:border-blue-400">
               <Upload className="h-4 w-4 shrink-0" />

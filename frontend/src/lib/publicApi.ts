@@ -35,6 +35,9 @@ export interface PublicUniversityListItem {
   label?: string | null
 }
 
+/** Colleges are searched and applied to together with universities. */
+export const UNIVERSITY_AND_COLLEGE = 'University,College'
+
 export type RankingFilter =
   | 'all'
   | 'qsRanking'
