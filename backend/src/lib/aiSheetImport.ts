@@ -5,7 +5,7 @@ import { Weight, WeightKey } from './ranking';
 
 type SheetRow = Record<string, unknown> & { __rowNum__: number };
 
-interface MarksTab {
+export interface MarksTab {
   name: string;
   types: UniversityType[];
   marks: Partial<Record<WeightKey, string>>;
@@ -15,7 +15,7 @@ const RAW_TAB = 'RawData(All)';
 
 // Column titles are compared in lower case with single spaces, because the
 // sheet is not consistent about either.
-const MARKS_TABS: MarksTab[] = [
+export const MARKS_TABS: MarksTab[] = [
   {
     name: 'University Normalised value',
     types: ['University', 'College'],
@@ -60,7 +60,7 @@ const MARKS_TABS: MarksTab[] = [
   },
 ];
 
-const CURRENCIES: Record<string, string> = { uae: 'AED', bahrain: 'BHD' };
+const CURRENCIES: Record<string, string> = { uae: 'AED', 'united arab emirates': 'AED', bahrain: 'BHD' };
 const AED_PER_BHD = 9.7673;
 
 function cleanText(v: unknown): string {
@@ -90,21 +90,13 @@ function readTab(workbook: XLSX.WorkBook, tabName: string, requiredColumns: stri
   return rows;
 }
 
-/** Pairs each marks row with its RawData row, which holds the place's ID. */
+/**
+ * Pairs each marks row with its RawData row, which holds the place's ID when
+ * the marks tab has no ID column.
+ */
 function pairRows(tab: MarksTab, marksRows: SheetRow[], rawRows: SheetRow[]): [SheetRow, SheetRow][] {
-  if ('id' in marksRows[0]) {
-    const rawById = new Map(rawRows.map((r) => [cleanText(r.id), r]));
-    return marksRows.map((row) => {
-      const raw = rawById.get(cleanText(row.id));
-      if (!raw) {
-        throw new Error(`"${tab.name}" row ${row.__rowNum__} (${cleanText(row.name)}): its ID is not in ${RAW_TAB}`);
-      }
-      return [row, raw];
-    });
-  }
-
-  // Without an ID column the two tabs must list the same places in the same
-  // order. Names repeat between branches, so the name alone is not enough.
+  // The two tabs must list the same places in the same order. Names
+  // repeat between branches, so the name alone is not enough.
   if (marksRows.length !== rawRows.length) {
     throw new Error(
       `"${tab.name}" has ${marksRows.length} places but ${RAW_TAB} has ${rawRows.length}. ` +
@@ -153,28 +145,41 @@ interface PlaceUpdate {
   weight: Weight;
   fields: Record<string, string | number | boolean | undefined>;
   studentPopulation?: number;
+  warnings: string[];
 }
 
-export function readAiSheet(buffer: Buffer): { places: PlaceUpdate[]; warnings: string[] } {
+export function readAiSheet(buffer: Buffer): PlaceUpdate[] {
   const workbook = XLSX.read(buffer, {
     type: 'buffer',
     sheets: [RAW_TAB, ...MARKS_TABS.map((t) => t.name)],
   });
 
-  const allRaw = readTab(workbook, RAW_TAB, ['id', 'name', 'type', 'country', 'qs rank']);
   const places: PlaceUpdate[] = [];
-  const warnings: string[] = [];
   const seenIds = new Set<string>();
 
   for (const tab of MARKS_TABS) {
     const marksRows = readTab(workbook, tab.name, ['name', 'country', ...Object.values(tab.marks)]);
-    const rawRows = allRaw.filter((r) => (tab.types as string[]).includes(cleanText(r.type)));
+    // RawData is only for older sheets, whose marks tabs have no ID column.
+    // Otherwise it is ignored, so it does not have to be kept up to date.
+    const needed = tab.types.includes('University') ? ['id', 'qs rank'] : ['id'];
+    const missing = needed.filter((column) => !(column in marksRows[0]));
+    let pairs: [SheetRow, SheetRow][];
+    if (missing.length === 0) {
+      pairs = marksRows.map((row) => [row, row]);
+    } else if (workbook.Sheets[RAW_TAB]) {
+      const allRaw = readTab(workbook, RAW_TAB, ['id', 'name', 'type', 'country', 'qs rank']);
+      const rawRows = allRaw.filter((r) => (tab.types as string[]).includes(cleanText(r.type)));
+      pairs = pairRows(tab, marksRows, rawRows);
+    } else {
+      throw new Error(`"${tab.name}" is missing these columns: ${missing.join(', ')}`);
+    }
     let marksFound = 0;
 
-    for (const [row, raw] of pairRows(tab, marksRows, rawRows)) {
+    for (const [row, raw] of pairs) {
       const sourceId = cleanText(raw.id);
       const name = cleanText(raw.name);
       const rowNum = raw.__rowNum__;
+      const warnings: string[] = [];
       const warn = (reason: string) => warnings.push(`Row ${rowNum} (${name}): ${reason}`);
 
       if (sourceId && seenIds.has(sourceId)) throw new Error(`The ID ${sourceId} is used more than once`);
@@ -232,7 +237,7 @@ export function readAiSheet(buffer: Buffer): { places: PlaceUpdate[]; warnings: 
       }
       if (tab.types.includes('University')) fields.qsRankText = cleanText(raw['qs rank']).replace('–', '-') || undefined;
 
-      places.push({ rowNum, sourceId, name, country: cleanText(raw.country), weight, fields, studentPopulation });
+      places.push({ rowNum, sourceId, name, country: cleanText(raw.country), weight, fields, studentPopulation, warnings });
     }
 
     // Formulas saved without their results would otherwise erase every mark.
@@ -241,11 +246,11 @@ export function readAiSheet(buffer: Buffer): { places: PlaceUpdate[]; warnings: 
     }
   }
 
-  return { places: places.sort((a, b) => a.rowNum - b.rowNum), warnings };
+  return places.sort((a, b) => a.rowNum - b.rowNum);
 }
 
 export async function importAiSheet(buffer: Buffer, opts: { write: boolean }): Promise<ImportReport> {
-  const { places, warnings } = readAiSheet(buffer);
+  const places = readAiSheet(buffer);
   const report: ImportReport = {
     totalRows: places.length,
     created: 0,
@@ -274,8 +279,7 @@ export async function importAiSheet(buffer: Buffer, opts: { write: boolean }): P
     }
   }
 
-  const matchedRowNums = new Set(matched.map((p) => p.rowNum));
-  report.warnings = warnings.filter((w) => matchedRowNums.has(Number(w.match(/^Row (\d+)/)?.[1])));
+  report.warnings = matched.flatMap((p) => p.warnings);
 
   if (opts.write && matched.length > 0) {
     await University.bulkWrite(

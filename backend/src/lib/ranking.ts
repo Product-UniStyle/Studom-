@@ -130,7 +130,7 @@ export const FORMULAS: Record<UniversityType, FormulaSet> = {
 };
 
 /** Labels from best to worst, for scores of 8+, 6+, 4+, 2+ and below 2. */
-const LABELS: Record<Exclude<RankingFilter, 'scholarships'>, [string, string, string, string, string]> = {
+export const LABELS: Record<Exclude<RankingFilter, 'scholarships'>, [string, string, string, string, string]> = {
   all: ['Excellent', 'Very Good', 'Good', 'Fair', 'Limited'],
   qsRanking: ['Top Ranked', 'Highly Ranked', 'Well Ranked', 'Moderately Ranked', 'Lower Ranked'],
   performance: ['Outstanding', 'Very Good', 'Good', 'Acceptable', 'Weak'],
@@ -196,4 +196,33 @@ export function getLabel(filter: RankingFilter, score: number | null): string | 
   if (score >= 4) return labels[2];
   if (score >= 2) return labels[3];
   return labels[4];
+}
+
+interface RankablePlace {
+  _id: { toString(): string };
+  name: string;
+  weight?: Weight | null;
+}
+
+/**
+ * Orders places by score, best first. Equal scores are ordered by the overall
+ * ("all") score, then by name. Places with no score come last and have no
+ * position.
+ */
+export function rankPlaces<T extends RankablePlace>(type: UniversityType, filter: RankingFilter, places: T[]) {
+  return places
+    .map((place) => ({
+      place,
+      id: place._id.toString(),
+      score: calculateScore(type, filter, place.weight),
+      overall: calculateScore(type, 'all', place.weight),
+    }))
+    .sort(
+      (a, b) =>
+        (b.score ?? -1) - (a.score ?? -1) ||
+        (b.overall ?? -1) - (a.overall ?? -1) ||
+        a.place.name.localeCompare(b.place.name) ||
+        a.id.localeCompare(b.id)
+    )
+    .map(({ place, id, score }, i) => ({ place, id, score, position: score === null ? null : i + 1 }));
 }

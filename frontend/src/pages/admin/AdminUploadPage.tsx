@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
-import { UploadCloud, LogOut, Landmark, Newspaper, Users, CalendarDays, MessageSquare, Menu, X } from 'lucide-react'
+import { UploadCloud, LogOut, Landmark, Newspaper, Users, CalendarDays, MessageSquare, Menu, X, Calculator } from 'lucide-react'
 import {
   clearAdminToken,
   getAdminToken,
@@ -9,7 +9,6 @@ import {
   importPocSheet,
   importReviewsSheet,
   importEssayQuestionsSheet,
-  importAiSheet,
 } from '../../lib/adminApi'
 import AdminUniversityTable from './AdminUniversityTable'
 import AdminImportModal from './AdminImportModal'
@@ -17,9 +16,10 @@ import AdminArticlesTab from './AdminArticlesTab'
 import AdminEventsTab from './AdminEventsTab'
 import AdminUsersTab from './AdminUsersTab'
 import AdminReviewsTab from './AdminReviewsTab'
+import AdminRankingTab from './AdminRankingTab'
 
-type ImportKind = 'main' | 'poc' | 'reviews' | 'essayQuestions' | 'ai'
-type Tab = 'university' | 'articles' | 'events' | 'reviews' | 'users'
+type ImportKind = 'main' | 'poc' | 'reviews' | 'essayQuestions'
+type Tab = 'university' | 'ranking' | 'articles' | 'events' | 'reviews' | 'users'
 
 export default function AdminUploadPage() {
   const navigate = useNavigate()
@@ -41,6 +41,7 @@ export default function AdminUploadPage() {
 
   const tabs: { key: Tab; label: string; icon: typeof Landmark }[] = [
     { key: 'university', label: 'University', icon: Landmark },
+    { key: 'ranking', label: 'AI Algorithm', icon: Calculator },
     { key: 'articles', label: 'News & Blogs', icon: Newspaper },
     { key: 'events', label: 'Events', icon: CalendarDays },
     { key: 'reviews', label: 'Reviews', icon: MessageSquare },
@@ -126,12 +127,6 @@ export default function AdminUploadPage() {
                 >
                   <UploadCloud className="h-3.5 w-3.5" /> Import Essay Questions
                 </button>
-                <button
-                  onClick={() => setActiveImport('ai')}
-                  className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3.5 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
-                >
-                  <UploadCloud className="h-3.5 w-3.5" /> Import AI Ranking
-                </button>
               </div>
             </div>
 
@@ -139,6 +134,7 @@ export default function AdminUploadPage() {
           </>
         )}
 
+        {tab === 'ranking' && <AdminRankingTab />}
         {tab === 'articles' && <AdminArticlesTab />}
         {tab === 'events' && <AdminEventsTab />}
         {tab === 'reviews' && <AdminReviewsTab />}
@@ -208,22 +204,6 @@ export default function AdminUploadPage() {
             </>
           }
           importFn={importEssayQuestionsSheet}
-          onClose={() => setActiveImport(null)}
-          onImported={() => setTableRefreshKey((k) => k + 1)}
-        />
-      )}
-
-      {activeImport === 'ai' && (
-        <AdminImportModal
-          title="Import AI Ranking Sheet"
-          description={
-            <>
-              Upload the Studom AI Algorithm Sheet. It reads the <code>RawData(All)</code> tab and the
-              three <code>Normalised value</code> tabs, and saves each place's marks for search ranking.
-              Only places already on the website are updated. Names, photos and reviews are not changed.
-            </>
-          }
-          importFn={importAiSheet}
           onClose={() => setActiveImport(null)}
           onImported={() => setTableRefreshKey((k) => k + 1)}
         />

@@ -3,7 +3,7 @@ import University, { UNIVERSITY_TYPE_VALUES, type UniversityType } from '../mode
 import Review from '../models/Review';
 import { escapeRegex } from '../lib/inclusions';
 import { bySlugOrId } from '../lib/slugify';
-import { calculateScore, getLabel, isRankingFilter, haveSameFormulas, type RankingFilter } from '../lib/ranking';
+import { getLabel, isRankingFilter, haveSameFormulas, rankPlaces, type RankingFilter } from '../lib/ranking';
 
 const router = Router();
 
@@ -24,11 +24,7 @@ function parseTypes(value: unknown): UniversityType[] {
   return UNIVERSITY_TYPE_VALUES.filter((type) => names.includes(type));
 }
 
-/**
- * One page of places ordered by score, best first. Equal scores are ordered by
- * the overall ("all") score, then by name. Places with no score come last and
- * have no position.
- */
+/** One page of places ordered by score, best first. */
 async function findRankedPage(
   filter: Record<string, unknown>,
   type: UniversityType,
@@ -36,25 +32,11 @@ async function findRankedPage(
   { search, skip, limit }: { search: string; skip: number; limit: number }
 ) {
   const places = await University.find(filter).select('name weight').lean();
-  let ranked = places
-    .map((place) => ({
-      id: place._id.toString(),
-      name: place.name,
-      score: calculateScore(type, ranking, place.weight),
-      overall: calculateScore(type, 'all', place.weight),
-    }))
-    .sort(
-      (a, b) =>
-        (b.score ?? -1) - (a.score ?? -1) ||
-        (b.overall ?? -1) - (a.overall ?? -1) ||
-        a.name.localeCompare(b.name) ||
-        a.id.localeCompare(b.id)
-    )
-    .map((place, i) => ({ ...place, position: place.score === null ? null : i + 1 }));
+  let ranked = rankPlaces(type, ranking, places);
 
   // Search by name after ranking, so a place keeps its real position instead
   // of becoming number 1 of its own search.
-  if (search) ranked = ranked.filter((place) => place.name.toLowerCase().includes(search.toLowerCase()));
+  if (search) ranked = ranked.filter(({ place }) => place.name.toLowerCase().includes(search.toLowerCase()));
 
   const pageRows = ranked.slice(skip, skip + limit);
   const details = await University.find({ _id: { $in: pageRows.map((place) => place.id) } })

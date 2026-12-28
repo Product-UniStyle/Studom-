@@ -487,3 +487,58 @@ export async function deleteEvent(id: string): Promise<void> {
     throw new Error(data.error || 'Delete failed')
   }
 }
+
+export type RankingType = 'University' | 'School' | 'Tuition'
+
+export interface RankingFilterInfo {
+  key: string
+  name: string
+  /** Percentage each mark counts for, adding up to 100. */
+  formula: Record<string, number>
+  /** Best to worst. Null for scholarships, which are only yes or no. */
+  labels: { label: string; from: number }[] | null
+}
+
+export interface RankedPlace {
+  _id: string
+  name: string
+  slug?: string
+  type: string
+  city: string
+  country: string
+  position: number | null
+  weight: Record<string, number | null | undefined>
+  values: Record<string, string | null>
+  scores: Record<string, { score: number | null; label: string | null }>
+}
+
+export interface RankingResponse {
+  cities: string[]
+  markNames: Record<string, string>
+  marks: string[]
+  filters: RankingFilterInfo[]
+  places: RankedPlace[]
+}
+
+export async function getRanking(params: {
+  type: RankingType
+  filter: string
+  city: string
+}): Promise<RankingResponse> {
+  return adminFetch(`/api/ranking?${new URLSearchParams(params)}`)
+}
+
+export async function downloadRankingSheet(): Promise<void> {
+  const res = await fetch(`${API_URL}/api/ranking/export`, {
+    headers: { Authorization: `Bearer ${getAdminToken()}` },
+  })
+  if (isUnauthorized(res)) throw new Error('Session expired. Please log in again.')
+  if (!res.ok) throw new Error('Export failed')
+
+  const url = URL.createObjectURL(await res.blob())
+  const link = document.createElement('a')
+  link.href = url
+  link.download = `studom-ai-ranking-${new Date().toLocaleDateString('en-CA')}.xlsx`
+  link.click()
+  URL.revokeObjectURL(url)
+}

@@ -201,7 +201,7 @@ export default function AdminImportModal({ title, description, importFn, onClose
                     </summary>
                     <ul className="mt-1 space-y-0.5 pl-4">
                       {items.map((r) => (
-                        <li key={r.row}>
+                        <li key={`${r.row}-${r.sourceId}`}>
                           Row {r.row} ({r.name || r.sourceId || 'unknown'})
                         </li>
                       ))}
