@@ -22,7 +22,29 @@ export interface PublicUniversityListItem {
   origin?: string
   aggregateRating?: number
   aggregateReviewCount?: number
+  performance?: string
+  qsRankText?: string
+  tuitionFees?: string
+  studentFacultyRatio?: string
+  internationalStudentPercent?: number
+  scholarships?: boolean
+  // Only sent when the list was requested with a `ranking`. Null means the
+  // place has no marks for that ranking yet.
+  score?: number | null
+  position?: number | null
+  label?: string | null
 }
+
+export type RankingFilter =
+  | 'all'
+  | 'qsRanking'
+  | 'performance'
+  | 'tuitionFees'
+  | 'studentPopulation'
+  | 'studentFacultyRatio'
+  | 'internationalStudents'
+  | 'scholarships'
+  | 'ratingsReviews'
 
 export interface PublicUniversityListResponse {
   items: PublicUniversityListItem[]
@@ -40,6 +62,7 @@ export async function listPublicUniversities(params: {
   grade?: string
   mode?: string
   sort?: string
+  ranking?: RankingFilter
   page?: number
   limit?: number
 }): Promise<PublicUniversityListResponse> {
@@ -52,6 +75,7 @@ export async function listPublicUniversities(params: {
   if (params.grade) query.set('grade', params.grade)
   if (params.mode) query.set('mode', params.mode)
   if (params.sort) query.set('sort', params.sort)
+  if (params.ranking) query.set('ranking', params.ranking)
   if (params.page) query.set('page', String(params.page))
   if (params.limit) query.set('limit', String(params.limit))
   return publicFetch(`/api/public/universities?${query.toString()}`)

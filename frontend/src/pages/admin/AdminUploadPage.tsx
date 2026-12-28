@@ -9,6 +9,7 @@ import {
   importPocSheet,
   importReviewsSheet,
   importEssayQuestionsSheet,
+  importAiSheet,
 } from '../../lib/adminApi'
 import AdminUniversityTable from './AdminUniversityTable'
 import AdminImportModal from './AdminImportModal'
@@ -17,7 +18,7 @@ import AdminEventsTab from './AdminEventsTab'
 import AdminUsersTab from './AdminUsersTab'
 import AdminReviewsTab from './AdminReviewsTab'
 
-type ImportKind = 'main' | 'poc' | 'reviews' | 'essayQuestions'
+type ImportKind = 'main' | 'poc' | 'reviews' | 'essayQuestions' | 'ai'
 type Tab = 'university' | 'articles' | 'events' | 'reviews' | 'users'
 
 export default function AdminUploadPage() {
@@ -125,6 +126,12 @@ export default function AdminUploadPage() {
                 >
                   <UploadCloud className="h-3.5 w-3.5" /> Import Essay Questions
                 </button>
+                <button
+                  onClick={() => setActiveImport('ai')}
+                  className="flex items-center gap-1.5 rounded-lg border border-gray-300 px-3.5 py-2 text-xs font-semibold text-gray-800 hover:bg-gray-50"
+                >
+                  <UploadCloud className="h-3.5 w-3.5" /> Import AI Ranking
+                </button>
               </div>
             </div>
 
@@ -201,6 +208,22 @@ export default function AdminUploadPage() {
             </>
           }
           importFn={importEssayQuestionsSheet}
+          onClose={() => setActiveImport(null)}
+          onImported={() => setTableRefreshKey((k) => k + 1)}
+        />
+      )}
+
+      {activeImport === 'ai' && (
+        <AdminImportModal
+          title="Import AI Ranking Sheet"
+          description={
+            <>
+              Upload the Studom AI Algorithm Sheet. It reads the <code>RawData(All)</code> tab and the
+              three <code>Normalised value</code> tabs, and saves each place's marks for search ranking.
+              Only places already on the website are updated. Names, photos and reviews are not changed.
+            </>
+          }
+          importFn={importAiSheet}
           onClose={() => setActiveImport(null)}
           onImported={() => setTableRefreshKey((k) => k + 1)}
         />

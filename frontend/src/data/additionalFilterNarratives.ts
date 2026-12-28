@@ -74,3 +74,50 @@ export const ADDITIONAL_FILTER_NARRATIVES: Record<string, AdditionalFilterNarrat
     cta: cta('Explore universities that can make studying more affordable.'),
   },
 }
+
+// Schools and tuition centres have no closing line in the sheet.
+function withoutCta(introText: string, prioritising: string): AdditionalFilterNarrative {
+  return { intro: intro(introText), powered: powered(prioritising), cta: [] }
+}
+
+export const SCHOOL_FILTER_NARRATIVES: Record<string, AdditionalFilterNarrative> = {
+  All: withoutCta(
+    'Curated below are schools that best match your overall preferences across ranking, affordability, student environment and opportunities.',
+    '🏆 Performance, 💰 Tuition Fees, 👥 Student Population, 🧑‍🏫 Student-to-Faculty Ratio, 🌍 International Student %, and 🎓 Scholarships'
+  ),
+  Performance: withoutCta(
+    'Curated below are schools with the strongest academic performance based on your preference for high-performing institutions.',
+    'School Performance and academic excellence'
+  ),
+  'Tuition Fees': withoutCta(
+    'Curated below are schools based on your preference for more affordable tuition fees.',
+    'Tuition Fees and overall education affordability'
+  ),
+  'Student Population': withoutCta(
+    'Curated below are schools based on your preference for campus size and student community.',
+    'Total Student Population and campus scale'
+  ),
+  'Student-to-Faculty Ratio': withoutCta(
+    'Curated below are schools offering a stronger balance between students and teachers.',
+    'Student-to-Teacher Ratio and access to individual academic support'
+  ),
+  'International Student %': withoutCta(
+    'Curated below are schools with a stronger international student community.',
+    'International Student Percentage and campus diversity'
+  ),
+  Scholarships: withoutCta(
+    'Curated below are schools offering stronger scholarship opportunities for students.',
+    'Scholarship availability and financial support opportunities'
+  ),
+}
+
+export const TUITION_FILTER_NARRATIVES: Record<string, AdditionalFilterNarrative> = {
+  All: withoutCta(
+    'Curated below are tuition institutes offering quality learning opportunities based on your preferences.',
+    'Reviews & Ratings, Mode, Board, Grades and Subjects'
+  ),
+  Rank: withoutCta(
+    'Curated below are tuition institutes with the strongest reviews and ratings based on your preference for highly rated learning centres.',
+    'Google Ratings, Student Reviews and overall institute reputation'
+  ),
+}

@@ -8,20 +8,66 @@ import FilterDropdown from '../components/ui/FilterDropdown'
 import { getPublicUniversityFacets, listPublicUniversities } from '../lib/publicApi'
 import { getStudentToken } from '../lib/studentApi'
 import { getFavoriteIds, setFavoriteIds } from '../lib/favorites'
-import type { PublicUniversityListItem } from '../lib/publicApi'
-import { ADDITIONAL_FILTER_NARRATIVES } from '../data/additionalFilterNarratives'
+import type { PublicUniversityListItem, RankingFilter } from '../lib/publicApi'
+import {
+  ADDITIONAL_FILTER_NARRATIVES,
+  SCHOOL_FILTER_NARRATIVES,
+  TUITION_FILTER_NARRATIVES,
+} from '../data/additionalFilterNarratives'
 import { useTypedNarrative, renderTypedSegments } from '../lib/useTypedNarrative'
 
-const ADDITIONAL_FILTERS = [
-  'QS Ranking',
-  'Tuition Fees',
-  'Student Population',
-  'Student-to-Faculty Ratio',
-  'International Student %',
-  'Scholarships',
-]
+// Each filter's name on the page, and the ranking the server uses for it.
+const SHARED_RANKINGS: Record<string, RankingFilter> = {
+  'Tuition Fees': 'tuitionFees',
+  'Student Population': 'studentPopulation',
+  'Student-to-Faculty Ratio': 'studentFacultyRatio',
+  'International Student %': 'internationalStudents',
+  Scholarships: 'scholarships',
+}
+const UNIVERSITY_RANKINGS: Record<string, RankingFilter> = {
+  All: 'all',
+  'QS Ranking': 'qsRanking',
+  ...SHARED_RANKINGS,
+}
+const RANKINGS_BY_TYPE: Record<string, Record<string, RankingFilter>> = {
+  University: UNIVERSITY_RANKINGS,
+  College: UNIVERSITY_RANKINGS,
+  School: { All: 'all', Performance: 'performance', ...SHARED_RANKINGS },
+  Tuition: { All: 'all', Rank: 'ratingsReviews' },
+}
 
-const MODE_OPTIONS = ['Online', 'Offline', 'Online/Offline', 'Home Tuition', 'Private Tutor']
+const NARRATIVES_BY_TYPE: Record<string, typeof ADDITIONAL_FILTER_NARRATIVES> = {
+  School: SCHOOL_FILTER_NARRATIVES,
+  Tuition: TUITION_FILTER_NARRATIVES,
+}
+
+/** The place's real value for the chosen filter, shown next to its label. */
+function cardValue(filter: string, u: PublicUniversityListItem): string | null {
+  switch (filter) {
+    case 'QS Ranking': {
+      const rank = u.qsRankText || u.qsRank
+      return rank ? `QS Rank ${rank}` : 'Not QS Ranked'
+    }
+    case 'Performance':
+      return `Performance: ${u.performance || 'N/A'}`
+    case 'Tuition Fees':
+      return u.tuitionFees || 'Tuition Fees N/A'
+    case 'Student Population':
+      return u.studentPopulation ? `Population ${u.studentPopulation.toLocaleString()}` : 'Population N/A'
+    case 'Student-to-Faculty Ratio':
+      return `Ratio ${u.studentFacultyRatio || 'N/A'}`
+    case 'International Student %':
+      return u.internationalStudentPercent === undefined
+        ? 'International % N/A'
+        : `${u.internationalStudentPercent}% International`
+    case 'Rank':
+      return u.aggregateRating ? `★ ${u.aggregateRating} (${u.aggregateReviewCount || 0})` : 'No reviews'
+    default:
+      return null
+  }
+}
+
+const MODE_OPTIONS = ['All', 'Online', 'Offline', 'Online/Offline', 'Home Tuition', 'Private Tutor']
 
 const TYPE_PARAM_MAP: Record<string, string> = {
   schools: 'School',
@@ -54,11 +100,14 @@ export default function UniversitySearchPage() {
   const country = searchParams.get('country') || ''
   const location = searchParams.get('location') || ''
   const field = searchParams.get('field') || 'All'
-  const additional = searchParams.get('additional') || (isTuition ? '' : 'All')
+  const mode = searchParams.get('mode') || 'All'
+  const rankings = RANKINGS_BY_TYPE[type]
+  const additionalParam = searchParams.get('additional') || 'All'
+  const additional = rankings && additionalParam in rankings ? additionalParam : 'All'
+  const ranking = rankings?.[additional]
   const query = searchParams.get('q') || ''
   const page = Number(searchParams.get('page') || '1')
   const applied = searchParams.get('applied') === '1'
-  const isQsSorted = !isTuition && additional === 'QS Ranking'
 
   const updateParams = (
     patch: Record<string, string | undefined>,
@@ -122,7 +171,7 @@ export default function UniversitySearchPage() {
       if (!country) updateParams({ country: 'United Arab Emirates' })
     } else if (previousType.current !== type) {
       updateParams(
-        { field: undefined, additional: undefined, country: country || 'United Arab Emirates' },
+        { field: undefined, additional: undefined, mode: undefined, country: country || 'United Arab Emirates' },
         { resetPage: true }
       )
     }
@@ -158,8 +207,8 @@ export default function UniversitySearchPage() {
       city: location || undefined,
       fieldOfStudy: !isSchool && field !== 'All' ? field : undefined,
       grade: isSchool && field !== 'All' ? field : undefined,
-      mode: isTuition && additional ? additional : undefined,
-      sort: isQsSorted ? 'qsRank_asc' : undefined,
+      mode: isTuition && mode !== 'All' ? mode : undefined,
+      ranking,
       page,
       limit: PAGE_SIZE,
     })
@@ -178,7 +227,7 @@ export default function UniversitySearchPage() {
     return () => {
       cancelled = true
     }
-  }, [applied, query, type, isSchool, isTuition, country, location, field, additional, page])
+  }, [applied, query, type, isSchool, isTuition, country, location, field, mode, ranking, page])
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE))
 
@@ -206,11 +255,10 @@ export default function UniversitySearchPage() {
     updateParams({ applied: '1' }, { resetPage: true })
   }
 
-  const narrative = isTuition ? null : ADDITIONAL_FILTER_NARRATIVES[additional] || ADDITIONAL_FILTER_NARRATIVES.All
-  const showNarrative = Boolean(narrative && applied)
+  const narrative = (NARRATIVES_BY_TYPE[type] || ADDITIONAL_FILTER_NARRATIVES)[additional]
   // Remember which filter combination has already been typed, so coming back
   // (e.g. Back from a detail page) shows the text at once instead of replaying.
-  const comboKey = [type, country, location, field, additional].join('|')
+  const comboKey = [type, country, location, field, mode, additional].join('|')
   const [playedKey, setPlayedKey] = useState<string | null>(() => {
     try {
       return sessionStorage.getItem(NARRATIVE_PLAYED_KEY)
@@ -218,7 +266,7 @@ export default function UniversitySearchPage() {
       return null
     }
   })
-  const { introLen, poweredLen, ctaLen, done } = useTypedNarrative(showNarrative ? narrative : null, {
+  const { introLen, poweredLen, ctaLen, done } = useTypedNarrative(applied ? narrative : null, {
     instant: playedKey === comboKey,
     onDone: () => {
       try {
@@ -229,14 +277,14 @@ export default function UniversitySearchPage() {
       setPlayedKey(comboKey)
     },
   })
-  // Results appear only after the narrative has finished typing (Tuition has no narrative).
-  const showResults = !narrative || done
+  // Results appear only after the narrative has finished typing.
+  const showResults = done
 
   return (
     <PageShell>
-      <div className="mx-auto max-w-[1440px] px-[6.5rem] py-8">
+      <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 xl:px-[6.5rem]">
         {/* Filter bar */}
-        <div className="flex flex-col gap-4 rounded-full border border-black px-6 py-3 md:flex-row md:items-center md:gap-0 md:divide-x md:divide-gray-300">
+        <div className="flex flex-col gap-4 rounded-3xl border border-black px-6 py-3 md:flex-row md:rounded-full md:items-center md:gap-0 md:divide-x md:divide-gray-300">
           <FilterDropdown
             label="COUNTRY"
             value={country}
@@ -269,16 +317,22 @@ export default function UniversitySearchPage() {
               updateParams({ field: v === 'All' ? undefined : v }, { resetPage: true })
             }}
           />
+          {isTuition && (
+            <FilterDropdown
+              label="MODE"
+              value={mode}
+              placeholder="Select mode"
+              options={MODE_OPTIONS}
+              onChange={(v) => updateParams({ mode: v === 'All' ? undefined : v }, { resetPage: true })}
+            />
+          )}
           <FilterDropdown
-            label={isTuition ? 'MODE' : 'ADDITIONAL FILTERS'}
+            label="ADDITIONAL FILTERS"
             value={additional}
-            placeholder={isTuition ? 'Select mode' : 'QS Ranking, Tuition Fees, Student Population...'}
-            options={isTuition ? MODE_OPTIONS : ['All', ...ADDITIONAL_FILTERS]}
+            placeholder="Select filter"
+            options={Object.keys(rankings || { All: 'all' })}
             onChange={(v) =>
-              updateParams(
-                { additional: !isTuition && v === 'All' ? undefined : v },
-                { resetPage: true }
-              )
+              updateParams({ additional: v === 'All' ? undefined : v }, { resetPage: true })
             }
           />
           <div className="flex justify-center pl-0 md:pl-6">
@@ -326,19 +380,11 @@ export default function UniversitySearchPage() {
                 />
               </div>
             </div>
-            {narrative ? (
-              showNarrative && (
-                <div className="mt-2 space-y-2 font-script text-sm leading-relaxed text-gray-600">
-                  <p>{renderTypedSegments(narrative.intro, introLen)}</p>
-                  {poweredLen > 0 && <p>{renderTypedSegments(narrative.powered, poweredLen)}</p>}
-                  {ctaLen > 0 && <p>{renderTypedSegments(narrative.cta, ctaLen)}</p>}
-                </div>
-              )
-            ) : (
-              <p className="mt-1 text-sm text-gray-500">
-                {total} result{total === 1 ? '' : 's'}
-              </p>
-            )}
+            <div className="mt-2 space-y-2 font-script text-sm leading-relaxed text-gray-600">
+              <p>{renderTypedSegments(narrative.intro, introLen)}</p>
+              {poweredLen > 0 && <p>{renderTypedSegments(narrative.powered, poweredLen)}</p>}
+              {ctaLen > 0 && <p>{renderTypedSegments(narrative.cta, ctaLen)}</p>}
+            </div>
 
             {showResults && error && <p className="mt-6 text-sm text-red-600">{error}</p>}
 
@@ -351,7 +397,7 @@ export default function UniversitySearchPage() {
               <p className="mt-10 text-center text-gray-400">No results found.</p>
             ) : (
               <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {items.map((u, i) => (
+                {items.map((u) => (
                   <Link
                     to={`/universities/${u.slug || u._id}`}
                     key={u._id}
@@ -371,12 +417,9 @@ export default function UniversitySearchPage() {
                         className={`h-4 w-4 ${favorites.has(u._id) ? 'fill-red-500 text-red-500' : 'text-white'}`}
                       />
                     </button>
-                    {additional === 'QS Ranking' && (
-                      <div className="absolute left-3 top-3 z-10 flex h-8 min-w-8 items-center justify-center rounded-md bg-white/20 px-2 text-sm font-bold text-white backdrop-blur">
-                        #
-                        {isQsSorted && u.qsRank
-                          ? (page - 1) * PAGE_SIZE + i + 1
-                          : u.qsRank || '-'}
+                    {u.position && (
+                      <div className="absolute left-3 top-3 z-10 flex h-8 min-w-8 items-center justify-center rounded-md bg-black/50 px-2 text-sm font-bold text-white backdrop-blur">
+                        #{u.position}
                       </div>
                     )}
                     <SafeImage
@@ -393,34 +436,21 @@ export default function UniversitySearchPage() {
                         <span className="truncate">
                           {u.city || u.country || '-'}
                         </span>
-                        {additional === 'QS Ranking' ? (
+                        {cardValue(additional, u) && (
                           <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            {u.qsRank ? `QS Rank ${u.qsRank}` : 'Not QS Ranked'}
+                            {cardValue(additional, u)}
                           </span>
-                        ) : additional === 'Student Population' ? (
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            {u.studentPopulation
-                              ? `Population ${u.studentPopulation.toLocaleString()}`
-                              : 'Population N/A'}
-                          </span>
-                        ) : additional === 'Tuition Fees' ? (
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            Tuition Fees N/A
-                          </span>
-                        ) : additional === 'Student-to-Faculty Ratio' ? (
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            Ratio N/A
-                          </span>
-                        ) : additional === 'International Student %' ? (
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            International % N/A
-                          </span>
-                        ) : additional === 'Scholarships' ? (
-                          <span className="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2 py-0.5 backdrop-blur">
-                            Scholarships N/A
-                          </span>
-                        ) : null}
+                        )}
                       </div>
+                      {ranking && (
+                        <div className="mt-2 text-sm font-semibold">
+                          {additional === 'Scholarships'
+                            ? `Scholarships: ${u.label}`
+                            : typeof u.score === 'number'
+                              ? `${u.label} · ${u.score.toFixed(2)}/10`
+                              : 'Not scored yet'}
+                        </div>
+                      )}
                     </div>
                   </Link>
                 ))}

@@ -92,6 +92,10 @@ export function importEssayQuestionsSheet(file: File, write: boolean): Promise<I
   return importSheet('/api/imports/essay-questions-sheet', file, write)
 }
 
+export function importAiSheet(file: File, write: boolean): Promise<ImportReport> {
+  return importSheet('/api/imports/ai-sheet', file, write)
+}
+
 export interface UniversityListItem {
   _id: string
   sourceId?: string

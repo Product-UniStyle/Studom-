@@ -1,18 +1,66 @@
 import { Router } from 'express';
-import University, { UNIVERSITY_TYPE_VALUES } from '../models/University';
+import University, { UNIVERSITY_TYPE_VALUES, type UniversityType } from '../models/University';
 import Review from '../models/Review';
 import { escapeRegex } from '../lib/inclusions';
 import { bySlugOrId } from '../lib/slugify';
+import { calculateScore, getLabel, isRankingFilter, type RankingFilter } from '../lib/ranking';
 
 const router = Router();
 
 const LIST_FIELDS =
   'slug name city country type image logo qsRank costOfLiving studentPopulation origin ' +
   'aggregateRating aggregateReviewCount';
+const RANKED_LIST_FIELDS =
+  `${LIST_FIELDS} performance qsRankText tuitionFees studentFacultyRatio internationalStudentPercent scholarships`;
 const DETAIL_FIELDS =
   'slug name city country area type image logo origin course qsRank uaeRank uaeScore overallScore ' +
   'latitude longitude googleMapLink costOfLiving studentPopulation aggregateRating aggregateReviewCount ' +
   'fieldsOfStudy board grade subjects performance locality mode detail inclusions essayQuestions';
+
+/**
+ * One page of places ordered by score, best first. Equal scores are ordered by
+ * the overall ("all") score, then by name. Places with no score come last and
+ * have no position.
+ */
+async function findRankedPage(
+  filter: Record<string, unknown>,
+  type: UniversityType,
+  ranking: RankingFilter,
+  { search, skip, limit }: { search: string; skip: number; limit: number }
+) {
+  const places = await University.find(filter).select('name weight').lean();
+  let ranked = places
+    .map((place) => ({
+      id: place._id.toString(),
+      name: place.name,
+      score: calculateScore(type, ranking, place.weight),
+      overall: calculateScore(type, 'all', place.weight),
+    }))
+    .sort(
+      (a, b) =>
+        (b.score ?? -1) - (a.score ?? -1) ||
+        (b.overall ?? -1) - (a.overall ?? -1) ||
+        a.name.localeCompare(b.name) ||
+        a.id.localeCompare(b.id)
+    )
+    .map((place, i) => ({ ...place, position: place.score === null ? null : i + 1 }));
+
+  // Search by name after ranking, so a place keeps its real position instead
+  // of becoming number 1 of its own search.
+  if (search) ranked = ranked.filter((place) => place.name.toLowerCase().includes(search.toLowerCase()));
+
+  const pageRows = ranked.slice(skip, skip + limit);
+  const details = await University.find({ _id: { $in: pageRows.map((place) => place.id) } })
+    .select(RANKED_LIST_FIELDS)
+    .lean();
+  const detailById = new Map(details.map((d) => [d._id.toString(), d]));
+
+  const items = pageRows.flatMap(({ id, score, position }) => {
+    const detail = detailById.get(id);
+    return detail ? [{ ...detail, score, position, label: getLabel(ranking, score) }] : [];
+  });
+  return { items, total: ranked.length };
+}
 
 router.get('/', async (req, res) => {
   const search = typeof req.query.search === 'string' ? req.query.search.trim() : '';
@@ -22,18 +70,30 @@ router.get('/', async (req, res) => {
   const fieldOfStudy = typeof req.query.fieldOfStudy === 'string' ? req.query.fieldOfStudy.trim() : '';
   const grade = typeof req.query.grade === 'string' ? req.query.grade.trim() : '';
   const mode = typeof req.query.mode === 'string' ? req.query.mode.trim() : '';
+  const ranking = typeof req.query.ranking === 'string' ? req.query.ranking.trim() : '';
   const sort = typeof req.query.sort === 'string' ? req.query.sort.trim() : '';
   const page = Math.max(1, Number(req.query.page) || 1);
   const limit = Math.min(50, Math.max(1, Number(req.query.limit) || 8));
 
   const filter: Record<string, unknown> = {};
-  if (search) filter.name = new RegExp(escapeRegex(search), 'i');
   if (type && (UNIVERSITY_TYPE_VALUES as string[]).includes(type)) filter.type = type;
   if (city) filter.city = new RegExp(`^${escapeRegex(city)}$`, 'i');
   if (country) filter.country = new RegExp(`^${escapeRegex(country)}$`, 'i');
   if (fieldOfStudy) filter.fieldsOfStudy = new RegExp(`^${escapeRegex(fieldOfStudy)}$`, 'i');
   if (grade) filter.grade = new RegExp(`^${escapeRegex(grade)}$`, 'i');
   if (mode) filter.mode = new RegExp(`^${escapeRegex(mode)}$`, 'i');
+
+  // Scores of different types cannot be compared, so ranking needs a type.
+  if (ranking && filter.type) {
+    const placeType = filter.type as UniversityType;
+    if (!isRankingFilter(placeType, ranking)) {
+      return res.status(400).json({ error: `"${ranking}" is not a ranking for ${placeType}` });
+    }
+    const result = await findRankedPage(filter, placeType, ranking, { search, skip: (page - 1) * limit, limit });
+    return res.json({ ...result, page, limit });
+  }
+
+  if (search) filter.name = new RegExp(escapeRegex(search), 'i');
 
   // Ascending QS rank (1 = best). Mongo sorts a missing field first in
   // ascending order, so unranked universities are given a sentinel rank to
