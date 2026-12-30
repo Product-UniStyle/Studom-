@@ -1,0 +1,18 @@
+User-agent: *
+Disallow: /admin
+Disallow: /apply/
+Disallow: /profile/
+Disallow: /student/dashboard
+Disallow: /student/profile
+Disallow: /student/applications
+Disallow: /student/favorites
+Disallow: /student/documents
+Disallow: /student/settings
+Disallow: /student/change-password
+Disallow: /institution/dashboard
+Disallow: /institution/applications
+Disallow: /institution/contributors
+Disallow: /institution/university-page
+Disallow: /institution/settings
+
+Sitemap: https://studom-fe.vercel.app/sitemap.xml

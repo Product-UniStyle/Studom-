@@ -37,12 +37,14 @@ import TermsPage from './pages/TermsPage'
 import FAQsPage from './pages/FAQsPage'
 import RequireStudentAuth from './components/auth/RequireStudentAuth'
 import RequireInstitutionAuth from './components/auth/RequireInstitutionAuth'
+import RouteSeo from './components/RouteSeo'
 import ScrollToTop from './components/ScrollToTop'
 
 function App() {
   return (
     <>
       <ScrollToTop />
+      <RouteSeo />
       <Routes>
       <Route path="/" element={<HomePage />} />
 

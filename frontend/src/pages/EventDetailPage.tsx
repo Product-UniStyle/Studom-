@@ -13,6 +13,7 @@ import {
   ClipboardList,
   Mail,
 } from 'lucide-react'
+import { usePageSeo } from '../lib/seo'
 import PageShell from '../components/layout/PageShell'
 import SafeImage from '../components/ui/SafeImage'
 import { getPublicEvent } from '../lib/publicApi'
@@ -28,6 +29,8 @@ export default function EventDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [saved, setSaved] = useState(false)
+
+  usePageSeo(event?.title, event?.aboutDescription)
 
   useEffect(() => {
     if (!id) return

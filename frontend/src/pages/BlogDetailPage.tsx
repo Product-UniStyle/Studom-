@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, FileText, User, Calendar, Tag, ExternalLink } from 'lucide-react'
+import { usePageSeo } from '../lib/seo'
 import PageShell from '../components/layout/PageShell'
 import SafeImage from '../components/ui/SafeImage'
 import ArticleDisclaimer from '../components/ui/ArticleDisclaimer'
@@ -18,6 +19,8 @@ export default function BlogDetailPage() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
   const [activeImage, setActiveImage] = useState<string | null>(null)
+
+  usePageSeo(article?.title, article?.content || article?.sections[0]?.content)
 
   useEffect(() => {
     if (!id) return

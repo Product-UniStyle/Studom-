@@ -9,6 +9,7 @@ import {
   ChevronLeft,
   ChevronRight,
 } from 'lucide-react'
+import { usePageSeo } from '../lib/seo'
 import PageShell from '../components/layout/PageShell'
 import TextField from '../components/form/TextField'
 import FloatingSelectField from '../components/form/FloatingSelectField'
@@ -57,6 +58,11 @@ export default function UniversityDetailPage() {
   const [activeReview, setActiveReview] = useState<PublicUniversityReview | null>(null)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
   const reviewsScrollRef = useRef<HTMLDivElement>(null)
+
+  usePageSeo(
+    uni ? `${uni.name}, ${uni.city}` : undefined,
+    uni ? uni.detail?.about?.[0] || `Rankings, fees, reviews and how to apply to ${uni.name} in ${uni.city}, ${uni.country}.` : undefined,
+  )
 
   useEffect(() => {
     if (!id) return
@@ -155,6 +161,7 @@ export default function UniversityDetailPage() {
     <PageShell>
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 xl:px-[6.5rem] py-8">
         {/* Gallery */}
+        <h1 className="sr-only">{uni.name}</h1>
         {gallery.length > 0 && (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
             <SafeImage

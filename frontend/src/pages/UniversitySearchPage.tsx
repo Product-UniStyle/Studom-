@@ -283,6 +283,7 @@ export default function UniversitySearchPage() {
   return (
     <PageShell>
       <div className="mx-auto max-w-[1440px] px-5 py-8 sm:px-8 xl:px-[6.5rem]">
+        <h1 className="sr-only">Search universities, schools and tuition centres</h1>
         {/* Filter bar */}
         <div className="flex flex-col gap-4 rounded-3xl border border-black px-6 py-3 md:flex-row md:rounded-full md:items-center md:gap-0 md:divide-x md:divide-gray-300">
           <FilterDropdown
